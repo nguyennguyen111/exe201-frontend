@@ -1,11 +1,11 @@
-import React from "react";
+import React from 'react'
 
 export default function TopPTChart({ data }) {
-  const max = Math.max(...data.map(d => d.totalSessions), 1);
-  const height = 260;
-  const barW = 40;
-  const gap = 40;
-  const chartWidth = data.length * (barW + gap);
+  const max = Math.max(...data.map((d) => d.totalSessions), 1)
+  const height = 260
+  const barW = 40
+  const gap = 40
+  const chartWidth = data.length * (barW + gap)
 
   if (data.length === 0) {
     return (
@@ -16,9 +16,9 @@ export default function TopPTChart({ data }) {
           transition-all duration-300
         "
       >
-        No PT has completed any sessions yet.
+        Hiện chưa có huấn luyện viên cá nhân nào hoàn thành bất kỳ buổi tập nào.
       </div>
-    );
+    )
   }
 
   return (
@@ -35,21 +35,14 @@ export default function TopPTChart({ data }) {
 
       <svg width="100%" height={height} viewBox={`0 0 ${chartWidth} ${height}`}>
         {data.map((pt, i) => {
-          const h = (pt.totalSessions / max) * 150;
-          const x = i * (barW + gap);
-          const y = height - h - 50;
+          const h = (pt.totalSessions / max) * 150
+          const x = i * (barW + gap)
+          const y = height - h - 50
 
           return (
             <g key={i}>
               {/* Bar */}
-              <rect
-                x={x}
-                y={y}
-                width={barW}
-                height={h}
-                rx="8"
-                fill="#f97316"
-              />
+              <rect x={x} y={y} width={barW} height={h} rx="8" fill="#f97316" />
 
               {/* Session count */}
               <text
@@ -73,7 +66,7 @@ export default function TopPTChart({ data }) {
                 {pt.name}
               </text>
             </g>
-          );
+          )
         })}
       </svg>
 
@@ -84,5 +77,5 @@ export default function TopPTChart({ data }) {
         </p>
       )}
     </div>
-  );
+  )
 }

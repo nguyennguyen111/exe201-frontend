@@ -1,71 +1,71 @@
-import React, { useEffect, useMemo, useState, useCallback } from "react";
-import axiosClient from "~/api/axiosClient";
+import React, { useEffect, useMemo, useState, useCallback } from 'react'
+import axiosClient from '~/api/axiosClient'
 
 /* ===================== BADGE (NEW UI) ===================== */
-function Badge({ children, className = "" }) {
+function Badge({ children, className = '' }) {
   return (
     <span
       className={`inline-block px-2.5 py-1 text-[11px] rounded-lg border font-medium tracking-wide ${className}`}
     >
       {children}
     </span>
-  );
+  )
 }
 
 /* ===================== GENDER FORMAT ===================== */
 function GenderText({ gender }) {
-  if (!gender) return "—";
-  const g = String(gender).toUpperCase();
-  const map = { MALE: "Male", FEMALE: "Female", OTHER: "Other" };
-  return map[g] || gender;
+  if (!gender) return '—'
+  const g = String(gender).toUpperCase()
+  const map = { MALE: 'Male', FEMALE: 'Female', OTHER: 'Other' }
+  return map[g] || gender
 }
 
 /* ===================== DETAIL MODAL (NEW UI) ===================== */
 function PTDetailModal({ open, onClose, row }) {
-  const [isProcessing, setIsProcessing] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false)
 
   const escHandler = useCallback(
     (e) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === 'Escape') onClose()
     },
     [onClose]
-  );
+  )
 
   useEffect(() => {
-    if (!open) return;
-    document.addEventListener("keydown", escHandler);
-    return () => document.removeEventListener("keydown", escHandler);
-  }, [open, escHandler]);
+    if (!open) return
+    document.addEventListener('keydown', escHandler)
+    return () => document.removeEventListener('keydown', escHandler)
+  }, [open, escHandler])
 
   const handleBanToggle = async () => {
-    const action = row.isActive ? "block" : "unlock";
+    const action = row.isActive ? 'block' : 'unlock'
     const confirmMsg = row.isActive
-      ? "Are you sure you want to ban this PT account?"
-      : "Are you sure you want to unban this PT account?";
+      ? 'Are you sure you want to ban this PT account?'
+      : 'Are you sure you want to unban this PT account?'
 
-    if (!window.confirm(confirmMsg)) return;
+    if (!window.confirm(confirmMsg)) return
 
     try {
-      setIsProcessing(true);
-      await axiosClient.patch(`/admin/users/${row._id}/${action}`);
+      setIsProcessing(true)
+      await axiosClient.patch(`/admin/users/${row._id}/${action}`)
       alert(
         row.isActive
-          ? "PT account has been banned."
-          : "PT account has been unbanned."
-      );
-      onClose();
-      window.location.reload();
+          ? 'PT account has been banned.'
+          : 'PT account has been unbanned.'
+      )
+      onClose()
+      window.location.reload()
     } catch (err) {
-      console.error(err);
-      alert("Operation failed. Please try again.");
+      console.error(err)
+      alert('Operation failed. Please try again.')
     } finally {
-      setIsProcessing(false);
+      setIsProcessing(false)
     }
-  };
+  }
 
-  if (!open || !row) return null;
+  if (!open || !row) return null
 
-  const fmt = (d) => (d ? new Date(d).toLocaleString("vi-VN") : "—");
+  const fmt = (d) => (d ? new Date(d).toLocaleString('vi-VN') : '—')
 
   return (
     <div className="fixed inset-0 z-50">
@@ -99,7 +99,7 @@ function PTDetailModal({ open, onClose, row }) {
 
               <div className="space-y-1 min-w-0">
                 <div className="text-2xl font-semibold truncate">
-                  {row.name || "—"}
+                  {row.name || '—'}
                 </div>
                 <div className="text-sm text-gray-400 break-all">
                   ID: {row._id}
@@ -107,10 +107,10 @@ function PTDetailModal({ open, onClose, row }) {
 
                 <div className="text-sm space-y-0.5">
                   <div>
-                    <b>Email:</b> {row.email || "—"}
+                    <b>Email:</b> {row.email || '—'}
                   </div>
                   <div>
-                    <b>Phone:</b> {row.phone || "—"}
+                    <b>Phone:</b> {row.phone || '—'}
                   </div>
                   <div>
                     <b>Gender:</b> <GenderText gender={row.gender} />
@@ -119,10 +119,10 @@ function PTDetailModal({ open, onClose, row }) {
                     <b>Account Status:</b>
                     <span
                       className={`inline-block w-2 h-2 rounded-full ${
-                        row.isActive ? "bg-emerald-400" : "bg-red-500"
+                        row.isActive ? 'bg-emerald-400' : 'bg-red-500'
                       }`}
                     />
-                    <span>{row.isActive ? "Active" : "Banned"}</span>
+                    <span>{row.isActive ? 'Active' : 'Banned'}</span>
                   </div>
                 </div>
 
@@ -135,8 +135,8 @@ function PTDetailModal({ open, onClose, row }) {
                   {row.availableForNewClients != null && (
                     <Badge className="bg-blue-900/40 text-blue-300 border-blue-800">
                       {row.availableForNewClients
-                        ? "Accepting Clients"
-                        : "Not Accepting"}
+                        ? 'Accepting Clients'
+                        : 'Not Accepting'}
                     </Badge>
                   )}
                 </div>
@@ -146,27 +146,27 @@ function PTDetailModal({ open, onClose, row }) {
             {/* More info */}
             <div className="text-gray-300 space-y-3">
               <p>
-                <b>Experience:</b> {row.yearsExperience ?? 0} years
+                <b>Kinh nghiệm:</b> {row.yearsExperience ?? 0} years
               </p>
               <p>
-                <b>Rating:</b> {(row.ratingAvg ?? 0).toFixed(1)} (
+                <b>Đánh giá:</b> {(row.ratingAvg ?? 0).toFixed(1)} (
                 {row.ratingCount || 0})
               </p>
               <p>
-                <b>Specialties:</b>{" "}
-                {row.specialties?.length ? row.specialties.join(", ") : "—"}
+                <b>Chứng chỉ:</b>{' '}
+                {row.specialties?.length ? row.specialties.join(', ') : '—'}
               </p>
 
               {/* Gym */}
               {row.gymName || row.gymAddress ? (
                 <div>
-                  <p className="font-semibold">🏋️ Gym Information</p>
+                  <p className="font-semibold">🏋️ Thông tin phòng tập</p>
                   <div className="ml-2">
                     <div>
-                      <b>Name:</b> {row.gymName || "—"}
+                      <b>Tên:</b> {row.gymName || '—'}
                     </div>
                     <div>
-                      <b>Address:</b> {row.gymAddress || "—"}
+                      <b>Địa chỉ:</b> {row.gymAddress || '—'}
                     </div>
                   </div>
                 </div>
@@ -178,40 +178,38 @@ function PTDetailModal({ open, onClose, row }) {
 
               {/* Certificates */}
               <div>
-                <p className="font-semibold mb-1">📜 Certificates:</p>
+                <p className="font-semibold mb-1">📜 Chứng chỉ:</p>
                 {row.certificates?.length ? (
                   <ul className="list-disc ml-6 space-y-1">
                     {row.certificates.map((c, i) => {
                       const name =
-                        typeof c === "string"
+                        typeof c === 'string'
                           ? c
-                          : c?.name || `Certificate ${i + 1}`;
+                          : c?.name || `Chứng chỉ ${i + 1}`
                       const issuer =
-                        typeof c === "object" && c?.issuer
+                        typeof c === 'object' && c?.issuer
                           ? ` • ${c.issuer}`
-                          : "";
+                          : ''
                       const year =
-                        typeof c === "object" && c?.year ? ` • ${c.year}` : "";
+                        typeof c === 'object' && c?.year ? ` • ${c.year}` : ''
                       return (
                         <li key={i}>
                           {name} {issuer} {year}
                         </li>
-                      );
+                      )
                     })}
                   </ul>
                 ) : (
-                  <p className="ml-2 text-gray-400">
-                    No certificates uploaded.
-                  </p>
+                  <p className="ml-2 text-gray-400">Chưa cập nhật chứng chỉ</p>
                 )}
               </div>
 
               {/* System Info */}
               <div>
-                <p className="font-semibold">🕒 System Info</p>
+                <p className="font-semibold">🕒 Thông tin hệ thống</p>
                 <p className="text-sm text-gray-400 ml-2">
-                  Created: {fmt(row.createdAt)} <br />
-                  Updated: {fmt(row.updatedAt)}
+                  Bắt đầu: {fmt(row.createdAt)} <br />
+                  Kết thúc: {fmt(row.updatedAt)}
                 </p>
               </div>
             </div>
@@ -224,11 +222,11 @@ function PTDetailModal({ open, onClose, row }) {
               disabled={isProcessing}
               className={`px-4 py-2 rounded-lg font-medium shadow-lg ${
                 row.isActive
-                  ? "bg-red-600 hover:bg-red-500"
-                  : "bg-emerald-600 hover:bg-emerald-500"
+                  ? 'bg-red-600 hover:bg-red-500'
+                  : 'bg-emerald-600 hover:bg-emerald-500'
               }`}
             >
-              {row.isActive ? "Ban PT" : "Unban PT"}
+              {row.isActive ? 'Chặn PT' : 'Mở chặn PT'}
             </button>
 
             <button
@@ -236,86 +234,86 @@ function PTDetailModal({ open, onClose, row }) {
               disabled={isProcessing}
               className="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 border border-slate-600"
             >
-              Close
+              Đóng
             </button>
           </div>
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 /* ===================== MAIN COMPONENT ===================== */
 export default function PTList() {
-  const [users, setUsers] = useState([]);
-  const [profiles, setProfiles] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [err, setErr] = useState("");
-  const [q, setQ] = useState("");
-  const [filterVerified, setFilterVerified] = useState("all");
-  const [filterAvail, setFilterAvail] = useState("all");
-  const [sortBy, setSortBy] = useState("none");
-  const [page, setPage] = useState(1);
-  const pageSize = 10;
+  const [users, setUsers] = useState([])
+  const [profiles, setProfiles] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [err, setErr] = useState('')
+  const [q, setQ] = useState('')
+  const [filterVerified, setFilterVerified] = useState('all')
+  const [filterAvail, setFilterAvail] = useState('all')
+  const [sortBy, setSortBy] = useState('none')
+  const [page, setPage] = useState(1)
+  const pageSize = 10
 
-  const [openModal, setOpenModal] = useState(false);
-  const [selectedRow, setSelectedRow] = useState(null);
+  const [openModal, setOpenModal] = useState(false)
+  const [selectedRow, setSelectedRow] = useState(null)
 
   const openDetail = (row) => {
-    setSelectedRow(row);
-    setOpenModal(true);
-  };
+    setSelectedRow(row)
+    setOpenModal(true)
+  }
 
   const closeDetail = () => {
-    setOpenModal(false);
-    setSelectedRow(null);
-  };
+    setOpenModal(false)
+    setSelectedRow(null)
+  }
 
   /* ===== Fetch data ===== */
   useEffect(() => {
-    (async () => {
+    ;(async () => {
       try {
-        const resUsers = await axiosClient.get("/admin/users");
-        const allUsers = resUsers.data || [];
+        const resUsers = await axiosClient.get('/admin/users')
+        const allUsers = resUsers.data || []
         const ptUsers = allUsers.filter(
-          (u) => u.role === "pt" || u.role === "trainer"
-        );
+          (u) => u.role === 'pt' || u.role === 'trainer'
+        )
 
-        const resOv = await axiosClient.get("/admin/overview");
-        const approvedPTs = resOv.data?.approvedPTs || [];
+        const resOv = await axiosClient.get('/admin/overview')
+        const approvedPTs = resOv.data?.approvedPTs || []
 
-        setUsers(ptUsers);
-        setProfiles(approvedPTs);
+        setUsers(ptUsers)
+        setProfiles(approvedPTs)
       } catch (e) {
-        console.error(e);
-        setErr("Failed to load PT list. Please try again.");
+        console.error(e)
+        setErr('Failed to load PT list. Please try again.')
       } finally {
-        setLoading(false);
+        setLoading(false)
       }
-    })();
-  }, []);
+    })()
+  }, [])
 
   /* ===== Map profile by userId ===== */
   const profileByUserId = useMemo(() => {
-    const m = new Map();
+    const m = new Map()
     for (const p of profiles) {
-      const uid = typeof p.user === "string" ? p.user : p.user?._id;
-      if (uid) m.set(String(uid), p);
+      const uid = typeof p.user === 'string' ? p.user : p.user?._id
+      if (uid) m.set(String(uid), p)
     }
-    return m;
-  }, [profiles]);
+    return m
+  }, [profiles])
 
   /* ===== Merge user + profile ===== */
   const data = useMemo(() => {
     return users.map((u) => {
-      const p = profileByUserId.get(String(u._id));
+      const p = profileByUserId.get(String(u._id))
       return {
         _id: u._id,
-        name: u.name || "—",
+        name: u.name || '—',
         email: u.email,
-        phone: u.phone || "",
+        phone: u.phone || '',
         gender: u.gender,
-        avatar: u.avatar || "",
+        avatar: u.avatar || '',
         isActive: u.isActive,
 
         verified: p?.verified ?? false,
@@ -329,52 +327,52 @@ export default function PTList() {
         createdAt: p?.createdAt || null,
         updatedAt: p?.updatedAt || null,
 
-        gymName: p?.primaryGym?.name || "",
-        gymAddress: p?.primaryGym?.address || "",
-      };
-    });
-  }, [users, profileByUserId]);
+        gymName: p?.primaryGym?.name || '',
+        gymAddress: p?.primaryGym?.address || ''
+      }
+    })
+  }, [users, profileByUserId])
 
   /* ===== Filter / Sort ===== */
   const filteredSorted = useMemo(() => {
-    let rows = [...data];
-    const t = q.trim().toLowerCase();
+    let rows = [...data]
+    const t = q.trim().toLowerCase()
 
     if (t) {
       rows = rows.filter(
         (r) =>
-          (r.name || "").toLowerCase().includes(t) ||
-          (r.email || "").toLowerCase().includes(t) ||
-          (r.phone || "").toLowerCase().includes(t)
-      );
+          (r.name || '').toLowerCase().includes(t) ||
+          (r.email || '').toLowerCase().includes(t) ||
+          (r.phone || '').toLowerCase().includes(t)
+      )
     }
 
-    if (filterVerified !== "all") {
-      rows = rows.filter((r) => r.verified === (filterVerified === "true"));
+    if (filterVerified !== 'all') {
+      rows = rows.filter((r) => r.verified === (filterVerified === 'true'))
     }
 
-    if (filterAvail !== "all") {
+    if (filterAvail !== 'all') {
       rows = rows.filter(
-        (r) => (r.availableForNewClients ?? false) === (filterAvail === "true")
-      );
+        (r) => (r.availableForNewClients ?? false) === (filterAvail === 'true')
+      )
     }
 
-    if (sortBy === "rating") {
-      rows.sort((a, b) => (b.ratingAvg ?? 0) - (a.ratingAvg ?? 0));
-    } else if (sortBy === "exp") {
-      rows.sort((a, b) => (b.yearsExperience ?? 0) - (a.yearsExperience ?? 0));
+    if (sortBy === 'rating') {
+      rows.sort((a, b) => (b.ratingAvg ?? 0) - (a.ratingAvg ?? 0))
+    } else if (sortBy === 'exp') {
+      rows.sort((a, b) => (b.yearsExperience ?? 0) - (a.yearsExperience ?? 0))
     }
 
-    return rows;
-  }, [data, q, filterVerified, filterAvail, sortBy]);
+    return rows
+  }, [data, q, filterVerified, filterAvail, sortBy])
 
-  useEffect(() => setPage(1), [q, filterVerified, filterAvail, sortBy]);
+  useEffect(() => setPage(1), [q, filterVerified, filterAvail, sortBy])
 
-  const totalPages = Math.max(1, Math.ceil(filteredSorted.length / pageSize));
-  const pageRows = filteredSorted.slice((page - 1) * pageSize, page * pageSize);
+  const totalPages = Math.max(1, Math.ceil(filteredSorted.length / pageSize))
+  const pageRows = filteredSorted.slice((page - 1) * pageSize, page * pageSize)
 
-  if (loading) return <div className="p-6">Loading...</div>;
-  if (err) return <div className="p-6 text-red-500">{err}</div>;
+  if (loading) return <div className="p-6">Loading...</div>
+  if (err) return <div className="p-6 text-red-500">{err}</div>
 
   /* ======================= RENDER UI (NEW) ======================= */
   return (
@@ -384,7 +382,7 @@ export default function PTList() {
         <h1 className="text-3xl font-bold text-orange-400 drop-shadow-[0_0_6px_rgba(249,115,22,0.4)]">
           PT List
         </h1>
-        <p className="text-gray-400">{filteredSorted.length} results</p>
+        <p className="text-gray-400">{filteredSorted.length} kết quả</p>
       </div>
 
       {/* FILTERS */}
@@ -392,7 +390,7 @@ export default function PTList() {
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Search PT by name / email / phone…"
+          placeholder="Tìm PT theo tên/email/ số điện thoại"
           className="bg-slate-900/70 border border-slate-700 rounded-lg px-4 py-2 text-gray-100 placeholder:text-gray-500 focus:ring-2 focus:ring-orange-500 min-w-[240px]"
         />
 
@@ -401,9 +399,9 @@ export default function PTList() {
           onChange={(e) => setFilterVerified(e.target.value)}
           className="bg-slate-900/70 border border-slate-700 rounded-lg px-3 py-2 text-gray-100 focus:ring-2 focus:ring-orange-500"
         >
-          <option value="all">All (Verified / Unverified)</option>
-          <option value="true">Verified</option>
-          <option value="false">Unverified</option>
+          <option value="all">Tất cả (Đã xác thực / Chưa xác thực)</option>
+          <option value="true">Xác thực</option>
+          <option value="false">Chưa xác thực</option>
         </select>
 
         <select
@@ -411,9 +409,9 @@ export default function PTList() {
           onChange={(e) => setFilterAvail(e.target.value)}
           className="bg-slate-900/70 border border-slate-700 rounded-lg px-3 py-2 text-gray-100 focus:ring-2 focus:ring-orange-500"
         >
-          <option value="all">All Availability</option>
-          <option value="true">Accepting Clients</option>
-          <option value="false">Not Accepting</option>
+          <option value="all">Tất cả sẵn có</option>
+          <option value="true">Chấp nhận học viên</option>
+          <option value="false">Không chấp nhận</option>
         </select>
 
         <select
@@ -421,9 +419,9 @@ export default function PTList() {
           onChange={(e) => setSortBy(e.target.value)}
           className="bg-slate-900/70 border border-slate-700 rounded-lg px-3 py-2 text-gray-100 focus:ring-2 focus:ring-orange-500"
         >
-          <option value="none">No Sorting</option>
-          <option value="rating">Rating (desc)</option>
-          <option value="exp">Experience (desc)</option>
+          <option value="none">Không sắp xếp</option>
+          <option value="rating">Xếp hạng(mô tả)</option>
+          <option value="exp">Kinh nghiệm (mô tả)</option>
         </select>
       </div>
 
@@ -432,16 +430,16 @@ export default function PTList() {
         <table className="w-full table-fixed text-sm text-gray-300">
           <thead className="bg-slate-700/80 text-gray-200 uppercase text-[12px] tracking-wide">
             <tr>
-              <th className="px-6 py-3 text-left">Profile</th>
-              <th className="px-6 py-3 text-left">PT</th>
+              <th className="px-6 py-3 text-left">Hồ sơ</th>
+              <th className="px-6 py-3 text-left">Huấn luận viên</th>
               <th className="px-6 py-3 text-left">Contact</th>
-              <th className="px-6 py-3 text-left">Specialties</th>
-              <th className="px-6 py-3 text-left">Exp</th>
-              <th className="px-6 py-3 text-left">Rating</th>
+              <th className="px-6 py-3 text-left">Liên hệ</th>
+              <th className="px-6 py-3 text-left">Kinh nghiệm</th>
+              <th className="px-6 py-3 text-left">Đánh giá</th>
               <th className="px-6 py-3 text-left">Gym</th>
-              <th className="px-6 py-3 text-center">Certificates</th>
-              <th className="px-6 py-3 text-left">Status</th>
-              <th className="px-6 py-3 text-center">Action</th>
+              <th className="px-6 py-3 text-center">Chứng chỉ</th>
+              <th className="px-6 py-3 text-left">Trạng thái</th>
+              <th className="px-6 py-3 text-center">Hoạt động</th>
             </tr>
           </thead>
 
@@ -452,7 +450,7 @@ export default function PTList() {
                   colSpan={10}
                   className="px-6 py-6 text-gray-400 text-center"
                 >
-                  No PT found.
+                  Không tìm thấy PT.
                 </td>
               </tr>
             ) : (
@@ -466,7 +464,7 @@ export default function PTList() {
                     <div className="flex flex-col gap-1">
                       {row.verified && (
                         <Badge className="bg-emerald-900/40 text-emerald-300 border-emerald-800 text-center">
-                          Verified
+                          Đã xác thực
                         </Badge>
                       )}
 
@@ -474,13 +472,13 @@ export default function PTList() {
                         <Badge
                           className={`text-center ${
                             row.availableForNewClients
-                              ? "bg-blue-900/40 text-blue-300 border-blue-800"
-                              : "bg-slate-700/60 text-slate-400 border-slate-700"
+                              ? 'bg-blue-900/40 text-blue-300 border-blue-800'
+                              : 'bg-slate-700/60 text-slate-400 border-slate-700'
                           }`}
                         >
                           {row.availableForNewClients
-                            ? "Accepting"
-                            : "Not Accepting"}
+                            ? 'Chấp nhận'
+                            : 'Không chấp nhận'}
                         </Badge>
                       )}
 
@@ -510,7 +508,7 @@ export default function PTList() {
                           {row.name}
                         </div>
                         <div className="text-xs text-gray-400">
-                          Gender: <GenderText gender={row.gender} />
+                          Giới tính: <GenderText gender={row.gender} />
                         </div>
                       </div>
                     </div>
@@ -519,10 +517,10 @@ export default function PTList() {
                   {/* === CONTACT === */}
                   <td className="px-6 py-3">
                     <div className="truncate max-w-[170px]">
-                      {row.email || "—"}
+                      {row.email || '—'}
                     </div>
                     <div className="text-xs text-gray-400">
-                      {row.phone || ""}
+                      {row.phone || ''}
                     </div>
                   </td>
 
@@ -540,15 +538,15 @@ export default function PTList() {
                         ))}
                       </div>
                     ) : (
-                      "—"
+                      '—'
                     )}
                   </td>
 
                   {/* EXP */}
                   <td className="px-6 py-3">
                     {row.yearsExperience != null
-                      ? `${row.yearsExperience} yrs`
-                      : "—"}
+                      ? `${row.yearsExperience} năm`
+                      : '—'}
                   </td>
 
                   {/* RATING */}
@@ -563,7 +561,7 @@ export default function PTList() {
                         </span>
                       </span>
                     ) : (
-                      "—"
+                      '—'
                     )}
                   </td>
 
@@ -572,14 +570,14 @@ export default function PTList() {
                     {row.gymName || row.gymAddress ? (
                       <div className="space-y-0.5">
                         <div className="font-medium truncate max-w-[180px]">
-                          {row.gymName || "—"}
+                          {row.gymName || '—'}
                         </div>
                         <div className="text-xs text-gray-400 max-w-[200px] whitespace-pre-line break-words">
                           {row.gymAddress}
                         </div>
                       </div>
                     ) : (
-                      "—"
+                      '—'
                     )}
                   </td>
 
@@ -588,7 +586,7 @@ export default function PTList() {
                     {row.certificates.length ? (
                       <span>{row.certificates.length} cert</span>
                     ) : (
-                      "—"
+                      '—'
                     )}
                   </td>
 
@@ -597,10 +595,10 @@ export default function PTList() {
                     <div className="flex items-center gap-2">
                       <span
                         className={`w-2 h-2 rounded-full ${
-                          row.isActive ? "bg-emerald-400" : "bg-red-500"
+                          row.isActive ? 'bg-emerald-400' : 'bg-red-500'
                         }`}
                       />
-                      {row.isActive ? "Active" : "Banned"}
+                      {row.isActive ? 'Trạng Thái' : 'Chặn'}
                     </div>
                   </td>
 
@@ -610,7 +608,7 @@ export default function PTList() {
                       onClick={() => openDetail(row)}
                       className="bg-orange-600 hover:bg-orange-500 text-white text-sm px-3 py-1.5 rounded-md"
                     >
-                      View
+                      Xem chi tiết
                     </button>
                   </td>
                 </tr>
@@ -626,11 +624,11 @@ export default function PTList() {
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             className="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded-lg border border-slate-600 text-gray-200 disabled:opacity-40"
           >
-            Prev
+            Sau
           </button>
 
           <span className="text-sm text-gray-300">
-            Page {page}/{totalPages}
+            Trang {page}/{totalPages}
           </span>
 
           <button
@@ -638,7 +636,7 @@ export default function PTList() {
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             className="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded-lg border border-slate-600 text-gray-200 disabled:opacity-40"
           >
-            Next
+            Tới
           </button>
         </div>
       </div>
@@ -646,5 +644,5 @@ export default function PTList() {
       {/* MODAL */}
       <PTDetailModal open={openModal} onClose={closeDetail} row={selectedRow} />
     </div>
-  );
+  )
 }

@@ -1,19 +1,19 @@
-import React from "react";
+import React from 'react'
 
 export default function BookingTrendsChart({ data }) {
-  const max = Math.max(...data, 1);
-  const height = 260;
-  const chartWidth = 600;
-  const padding = 40;
-  const step = (chartWidth - padding * 2) / 11;
+  const max = Math.max(...data, 1)
+  const height = 260
+  const chartWidth = 600
+  const padding = 40
+  const step = (chartWidth - padding * 2) / 11
 
   const points = data
     .map((v, i) => {
-      const x = padding + i * step;
-      const y = height - padding - (v / max) * 150;
-      return `${x},${y}`;
+      const x = padding + i * step
+      const y = height - padding - (v / max) * 150
+      return `${x},${y}`
     })
-    .join(" ");
+    .join(' ')
 
   return (
     <div
@@ -23,12 +23,13 @@ export default function BookingTrendsChart({ data }) {
         transition-all duration-300
       "
     >
+      {/* TIÊU ĐỀ */}
       <div className="text-xs uppercase tracking-wide text-gray-400 mb-3">
-        Booking Trends (12 months)
+        Xu hướng đặt lịch (12 tháng)
       </div>
 
       <svg width="100%" height={height}>
-        {/* Line */}
+        {/* Đường biểu diễn */}
         <polyline
           fill="none"
           stroke="#f97316"
@@ -36,10 +37,10 @@ export default function BookingTrendsChart({ data }) {
           points={points}
         />
 
-        {/* Points */}
+        {/* Điểm dữ liệu */}
         {data.map((v, i) => {
-          const x = padding + i * step;
-          const y = height - padding - (v / max) * 150;
+          const x = padding + i * step
+          const y = height - padding - (v / max) * 150
 
           return (
             <g key={i}>
@@ -54,12 +55,12 @@ export default function BookingTrendsChart({ data }) {
                 {v}
               </text>
             </g>
-          );
+          )
         })}
 
-        {/* Months */}
+        {/* Tháng */}
         {data.map((_, i) => {
-          const x = padding + i * step;
+          const x = padding + i * step
           return (
             <text
               key={i}
@@ -71,14 +72,24 @@ export default function BookingTrendsChart({ data }) {
             >
               {
                 [
-                  "Jan","Feb","Mar","Apr","May","Jun",
-                  "Jul","Aug","Sep","Oct","Nov","Dec"
+                  'Th1',
+                  'Th2',
+                  'Th3',
+                  'Th4',
+                  'Th5',
+                  'Th6',
+                  'Th7',
+                  'Th8',
+                  'Th9',
+                  'Th10',
+                  'Th11',
+                  'Th12'
                 ][i]
               }
             </text>
-          );
+          )
         })}
       </svg>
     </div>
-  );
+  )
 }
