@@ -63,7 +63,7 @@ export default function Transactions() {
   return (
     <div className="p-6 text-gray-200 relative before:hidden after:hidden">
       <h1 className="text-3xl font-bold mb-6 text-orange-400">
-        View Transactions
+        Xem thống kê giao dịch
       </h1>
 
       {/* SUMMARY + FILTER */}
@@ -71,20 +71,20 @@ export default function Transactions() {
         <div className="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md">
           <div className="flex items-center gap-3 mb-2">
             <FaMoneyBillWave className="text-orange-400 text-2xl" />
-            <h2 className="text-lg font-semibold">Total Revenue</h2>
+            <h2 className="text-lg font-semibold">Tổng doanh thu</h2>
           </div>
           <p className="text-3xl font-bold text-orange-400">
             {summary.totalPlatformFee.toLocaleString("vi-VN")} đ
           </p>
           <p className="text-gray-400 mt-1">
-            {summary.count} completed transactions
+            {summary.count} đã hoàn thành giao dịch
           </p>
         </div>
 
         <div className="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md">
           <div className="flex items-center gap-3 mb-3">
             <FaFilter className="text-orange-400 text-xl" />
-            <h2 className="text-lg font-semibold">Filter Status</h2>
+            <h2 className="text-lg font-semibold">Trạng thái bộ lọc</h2>
           </div>
           <select
             className="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-gray-200"
@@ -94,22 +94,22 @@ export default function Transactions() {
               setStatusFilter(e.target.value);
             }}
           >
-            <option value="paid">Paid</option>
-            <option value="pending_gateway">Pending Gateway</option>
-            <option value="initiated">Initiated</option>
-            <option value="failed">Failed</option>
-            <option value="refunded">Refunded</option>
-            <option value="cancelled">Cancelled</option>
+            <option value="paid">Hoàn thành</option>
+            <option value="pending_gateway">Đang chờ xử lý</option>
+            <option value="initiated">Bắt đầu</option>
+            <option value="failed">Thât bại</option>
+            <option value="refunded">Đã hoàn tiền</option>
+            <option value="cancelled">Đã hủy</option>
           </select>
         </div>
 
         <div className="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md flex items-center justify-between">
-          <span className="text-lg font-semibold">Actions</span>
+          <span className="text-lg font-semibold">Hành động</span>
           <button
             onClick={fetchData}
             className="flex items-center gap-2 bg-orange-600 hover:bg-orange-500 text-white px-4 py-2 rounded-lg transition"
           >
-            <FaSyncAlt /> Refresh
+            <FaSyncAlt /> Tải lại
           </button>
         </div>
       </div>
@@ -119,13 +119,13 @@ export default function Transactions() {
         <table className="w-full text-left">
           <thead className="bg-slate-800 text-gray-300">
             <tr>
-              <th className="p-3">Student</th>
+              <th className="p-3">Học viên</th>
               <th className="p-3">PT</th>
-              <th className="p-3">Package</th>
-              <th className="p-3">Platform Fee</th>
-              <th className="p-3">PT Earning</th>
-              <th className="p-3">Status</th>
-              <th className="p-3">Created</th>
+              <th className="p-3">Gói</th>
+              <th className="p-3">Phí nền tảng</th>
+              <th className="p-3">Thu nhập PT</th>
+              <th className="p-3">Trạng thái</th>
+              <th className="p-3">Ngày</th>
             </tr>
           </thead>
 
@@ -139,7 +139,7 @@ export default function Transactions() {
             ) : transactions.length === 0 ? (
               <tr>
                 <td colSpan={7} className="p-6 text-center text-gray-400">
-                  No transactions found
+                  Không tìm thấy giao dịch
                 </td>
               </tr>
             ) : (
@@ -191,11 +191,11 @@ export default function Transactions() {
               : "bg-orange-600 hover:bg-orange-500"
           }`}
         >
-          <FaChevronLeft /> Prev
+          <FaChevronLeft /> Trước
         </button>
 
         <span className="text-gray-300">
-          Page <b>{pagination.page}</b> / {pagination.totalPages}
+          Trang <b>{pagination.page}</b> / {pagination.totalPages}
         </span>
 
         <button
@@ -207,7 +207,7 @@ export default function Transactions() {
               : "bg-orange-600 hover:bg-orange-500"
           }`}
         >
-          Next <FaChevronRight />
+          Sau <FaChevronRight />
         </button>
       </div>
     </div>

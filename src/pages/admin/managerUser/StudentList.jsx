@@ -25,7 +25,7 @@ export default function StudentList() {
 
       setStudents(sorted);
     } catch (error) {
-      console.error("Error loading students:", error);
+      console.error("Đang tải học viên:", error);
     } finally {
       setLoading(false);
     }
@@ -45,13 +45,13 @@ export default function StudentList() {
     if (!selectedStudent) return;
 
     const isActive = selectedStudent.isActive;
-    const action = isActive ? "block" : "unlock";
+    const action = isActive ? "Chặn" : "Mở chặn";
 
     if (
       !window.confirm(
         isActive
-          ? "Are you sure you want to lock this student account?"
-          : "Are you sure you want to unlock this student account?"
+          ? "Bạn có chắc chắn muốn khóa tài khoản học sinh này không??"
+          : "Bạn có chắc chắn muốn mở khóa tài khoản học sinh này không??"
       )
     )
       return;
@@ -63,13 +63,13 @@ export default function StudentList() {
 
       alert(
         isActive
-          ? "Student account has been locked."
-          : "Student account has been unlocked."
+          ? "Tài khoản sinh viên đã bị khóa."
+          : "Tài khoản sinh viên đã mở khóa."
       );
 
       closeModal();
     } catch (err) {
-      alert("Operation failed.");
+      alert("Thao tác không thành công..");
     }
   };
 
@@ -83,30 +83,30 @@ export default function StudentList() {
     <div className="bg-[#0f172a] text-white min-h-screen p-6 -mt-10">
       {/* Header */}
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-semibold">Student List</h1>
-        <p className="text-gray-400">{students.length} results</p>
+        <h1 className="text-2xl font-semibold">Danh sách học viên</h1>
+        <p className="text-gray-400">{students.length} Kết quả</p>
       </div>
 
       {/* Table */}
       {loading ? (
         <div className="flex justify-center items-center h-40">
-          <p>Loading...</p>
+          <p>Đang tải...</p>
         </div>
       ) : students.length === 0 ? (
         <div className="text-center text-gray-400 py-10">
-          <p>No students found.</p>
+          <p>Không tìm thấy học viên nào.</p>
         </div>
       ) : (
         <div className="bg-slate-800 rounded-lg overflow-hidden shadow-md">
           <table className="w-full text-sm text-gray-300">
             <thead className="bg-slate-700 text-gray-200">
               <tr>
-                <th className="px-6 py-3 text-left">Name</th>
+                <th className="px-6 py-3 text-left">Tên</th>
                 <th className="px-6 py-3 text-left">Email</th>
-                <th className="px-6 py-3 text-left">Gender</th>
-                <th className="px-6 py-3 text-left">Goals</th>
-                <th className="px-6 py-3 text-left">Status</th>
-                <th className="px-6 py-3 text-left">Action</th>
+                <th className="px-6 py-3 text-left">Giới tính</th>
+                <th className="px-6 py-3 text-left">Mục tiêu</th>
+                <th className="px-6 py-3 text-left">Trạng thái</th>
+                <th className="px-6 py-3 text-left">Hoạt động</th>
               </tr>
             </thead>
             <tbody>
@@ -147,7 +147,7 @@ export default function StudentList() {
                         s.isActive ? "text-green-400" : "text-red-400"
                       }`}
                     >
-                      {s.isActive ? "Active" : "Banned"}
+                      {s.isActive ? "Hoạt động" : "Chặn"}
                     </span>
                   </td>
                   <td className="px-6 py-3">
@@ -155,7 +155,7 @@ export default function StudentList() {
                       onClick={() => openModal(s)}
                       className="bg-orange-500 hover:bg-orange-600 text-white px-3 py-1 rounded-md text-sm"
                     >
-                      View Details
+                      Xem chi tiết
                     </button>
                   </td>
                 </tr>
@@ -170,17 +170,17 @@ export default function StudentList() {
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               className="border border-slate-600 bg-slate-700 text-gray-100 hover:bg-slate-600 disabled:opacity-50 rounded-md px-3 py-1"
             >
-              Previous
+              Trước
             </button>
             <span className="text-sm text-gray-400">
-              Page {page}/{totalPages}
+              Trang {page}/{totalPages}
             </span>
             <button
               disabled={page === totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               className="border border-slate-600 bg-slate-700 text-gray-100 hover:bg-slate-600 disabled:opacity-50 rounded-md px-3 py-1"
             >
-              Next
+              Sau
             </button>
           </div>
         </div>
@@ -193,7 +193,7 @@ export default function StudentList() {
             {/* Header */}
             <div className="flex justify-between items-center border-b border-slate-600 p-5">
               <h2 className="text-xl font-semibold text-white">
-                Student Details
+                Chi tiết học viên
               </h2>
               <button
                 onClick={closeModal}
@@ -218,7 +218,7 @@ export default function StudentList() {
                   <p>ID: {selectedStudent._id}</p>
                   <p>Email: {selectedStudent.email || "—"}</p>
                   <p>Phone: {selectedStudent.phone || "—"}</p>
-                  <p>Gender: {selectedStudent.gender || "—"}</p>
+                  <p>Giới tính: {selectedStudent.gender || "—"}</p>
                   {selectedStudent.dob && (
                     <p>
                       DOB:{" "}
@@ -234,19 +234,19 @@ export default function StudentList() {
                           : "text-red-400"
                       }
                     >
-                      {selectedStudent.isActive ? "Active" : "Locked"}
+                      {selectedStudent.isActive ? "Trạng thái" : "Khóa"}
                     </span>
                   </p>
-                  <p>Role: {selectedStudent.role}</p>
+                  <p>Vai trò: {selectedStudent.role}</p>
                 </div>
               </div>
 
               <div className="space-y-1">
                 <p>
-                  <strong>Height:</strong> {selectedStudent.heightCm || "—"} cm
+                  <strong>Chiều cao:</strong> {selectedStudent.heightCm || "—"} cm
                 </p>
                 <p>
-                  <strong>Weight:</strong> {selectedStudent.weightKg || "—"} kg
+                  <strong>Cân nặng:</strong> {selectedStudent.weightKg || "—"} kg
                 </p>
                 <p>
                   <strong>BMI:</strong>{" "}
@@ -255,7 +255,7 @@ export default function StudentList() {
               </div>
 
               <div>
-                <p className="font-semibold mt-3">🎯 Training Goals:</p>
+                <p className="font-semibold mt-3">🎯 Mục tiêu đào tạo:</p>
                 {selectedStudent.goals?.length ? (
                   <div className="flex flex-wrap gap-2 mt-1">
                     {selectedStudent.goals.map((g, i) => (
@@ -268,7 +268,7 @@ export default function StudentList() {
                     ))}
                   </div>
                 ) : (
-                  <p>Not set.</p>
+                  <p>Chưa cập nhật.</p>
                 )}
               </div>
 
@@ -276,9 +276,9 @@ export default function StudentList() {
                 <div>
                   <p className="font-semibold mt-3">🏠 Home:</p>
                   {selectedStudent.home.address ? (
-                    <p>Address: {selectedStudent.home.address}</p>
+                    <p>Địa chỉ: {selectedStudent.home.address}</p>
                   ) : (
-                    <p>Address not updated.</p>
+                    <p>Địa chỉ chưa cập nhật.</p>
                   )}
                   {selectedStudent.home.location?.coordinates?.length ? (
                     <p>
@@ -290,7 +290,7 @@ export default function StudentList() {
               )}
 
               <div>
-                <p className="font-semibold mt-3">📍 Default Location:</p>
+                <p className="font-semibold mt-3">📍 Vị trí hiện tại:</p>
                 {selectedStudent.defaultLocation ? (
                   <div>
                     <p>
@@ -302,18 +302,18 @@ export default function StudentList() {
                     )}
                   </div>
                 ) : (
-                  <p>Not set.</p>
+                  <p>Chưa cập nhật.</p>
                 )}
               </div>
 
               <div>
-                <p className="font-semibold mt-3">🕒 System Info:</p>
+                <p className="font-semibold mt-3">🕒 Ngày đăng ký:</p>
                 <p>
-                  Created:{" "}
+                  Bắt đầu:{" "}
                   {new Date(selectedStudent.createdAt).toLocaleString("en-GB")}
                 </p>
                 <p>
-                  Updated:{" "}
+                  Cập nhật:{" "}
                   {new Date(selectedStudent.updatedAt).toLocaleString("en-GB")}
                 </p>
               </div>
@@ -329,14 +329,14 @@ export default function StudentList() {
                     : "bg-emerald-600 hover:bg-emerald-500"
                 }`}
               >
-                {selectedStudent.isActive ? "Ban (Lock)" : "Unban (Unlock)"}
+                {selectedStudent.isActive ? "Chặn" : "Mở chặn"}
               </button>
 
               <button
                 onClick={closeModal}
                 className="px-4 py-2 bg-gray-600 hover:bg-gray-500 rounded-md text-white"
               >
-                Close
+                Đóng
               </button>
             </div>
           </div>
