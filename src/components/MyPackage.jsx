@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import myPackagesService from '~/services/myPackagesService'
 import materialService from '~/services/materialService'
 import Navbar from '~/components/Navbar'
 
 export default function MyPackage() {
+  const navigate = useNavigate()
   const [packages, setPackages] = useState([])
   const [loading, setLoading] = useState(true)
   const [selectedPkg, setSelectedPkg] = useState(null)
@@ -117,9 +119,7 @@ export default function MyPackage() {
                   </button>
 
                   <button
-                    onClick={() =>
-                      (window.location.href = `/training-calendar`)
-                    }
+                    onClick={() => navigate('/training-calendar')}
                     className="px-4 py-1 text-sm font-medium bg-orange-500 text-white rounded-md hover:bg-orange-600 transition"
                   >
                     Lịch tập
@@ -167,7 +167,7 @@ export default function MyPackage() {
               </button>
 
               <button
-                onClick={() => (window.location.href = '/training-calendar')}
+                onClick={() => navigate('/training-calendar')}
                 className="px-5 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-lg font-semibold"
               >
                 Xem lịch tập
