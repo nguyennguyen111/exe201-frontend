@@ -629,12 +629,26 @@ export default function SearchPTs() {
                         </div>
 
                         {/* Button */}
-                        <button
-                          onClick={() => navigate(`/pt/${pt.userInfo?._id}`)}
-                          className="mt-4 w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-full py-2.5 text-sm shadow-md hover:shadow-lg transition-all"
-                        >
-                          Xem chi tiết
-                        </button>
+                        {(() => {
+                          const ptId = pt?._id || pt?.userInfo?._id
+                          return (
+                            <button
+                              type="button"
+                              disabled={!ptId}
+                              onClick={() => {
+                                if (!ptId) return
+                                navigate(`/pt/${ptId}`)
+                              }}
+                              className={`mt-4 w-full rounded-full py-2.5 text-sm font-semibold shadow-md transition-all ${
+                                ptId
+                                  ? 'bg-orange-500 hover:bg-orange-600 text-white hover:shadow-lg'
+                                  : 'bg-gray-400 text-white cursor-not-allowed'
+                              }`}
+                            >
+                              Xem chi tiết
+                            </button>
+                          )
+                        })()}
                       </div>
                     </article>
                   )
