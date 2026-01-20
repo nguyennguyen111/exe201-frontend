@@ -50,7 +50,7 @@ export default function Transactions() {
       setTransactions(res.data)
       setPagination(res.pagination)
     } catch (err) {
-      console.error('❌ Error loading transactions:', err)
+      console.error('❌ Lỗi tải giao dịch:', err)
     } finally {
       setLoading(false)
     }
@@ -63,7 +63,7 @@ export default function Transactions() {
   return (
     <div className="p-6 text-gray-200 relative before:hidden after:hidden">
       <h1 className="text-3xl font-bold mb-6 text-orange-400">
-        Xem lịch sử giao dịch
+        Thống kê giao dịch
       </h1>
 
       {/* SUMMARY + FILTER */}
@@ -77,14 +77,14 @@ export default function Transactions() {
             {summary.totalPlatformFee.toLocaleString('vi-VN')} đ
           </p>
           <p className="text-gray-400 mt-1">
-            {summary.count} Giao dịch hoàn thành
+            {summary.count} giao dịch đã hoàn thành
           </p>
         </div>
 
         <div className="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md">
           <div className="flex items-center gap-3 mb-3">
             <FaFilter className="text-orange-400 text-xl" />
-            <h2 className="text-lg font-semibold">Tìm theo trạng thái</h2>
+            <h2 className="text-lg font-semibold">Lọc theo trạng thái</h2>
           </div>
           <select
             className="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-gray-200"
@@ -96,7 +96,9 @@ export default function Transactions() {
           >
             <option value="paid">Hoàn thành</option>
             <option value="pending_gateway">Đang chờ xử lý</option>
+            <option value="initiated">Khởi tạo</option>
             <option value="failed">Thất bại</option>
+            <option value="refunded">Đã hoàn tiền</option>
             <option value="cancelled">Đã huỷ</option>
           </select>
         </div>
@@ -118,7 +120,7 @@ export default function Transactions() {
           <thead className="bg-slate-800 text-gray-300">
             <tr>
               <th className="p-3">Học viên</th>
-              <th className="p-3">PT</th>
+              <th className="p-3">Huấn luyện viên</th>
               <th className="p-3">Gói tập</th>
               <th className="p-3">Phí nền tảng</th>
               <th className="p-3">Thu nhập PT</th>

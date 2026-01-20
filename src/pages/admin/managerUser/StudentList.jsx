@@ -18,14 +18,14 @@ export default function StudentList() {
     try {
       const data = await studentService.getAllStudents()
 
-      // 🔥 Auto-sort: Active trước, Banned sau
-      const sorted = (data || []).sort((a, b) => {
-        return Number(b.isActive) - Number(a.isActive)
-      })
+      // 🔥 Auto-sort: tài khoản hoạt động trước
+      const sorted = (data || []).sort(
+        (a, b) => Number(b.isActive) - Number(a.isActive)
+      )
 
       setStudents(sorted)
     } catch (error) {
-      console.error('Error loading students:', error)
+      console.error('Lỗi tải danh sách học viên:', error)
     } finally {
       setLoading(false)
     }
@@ -50,26 +50,25 @@ export default function StudentList() {
     if (
       !window.confirm(
         isActive
-          ? 'Are you sure you want to lock this student account?'
-          : 'Are you sure you want to unlock this student account?'
+          ? 'Bạn có chắc chắn muốn khóa tài khoản học viên này không?'
+          : 'Bạn có chắc chắn muốn mở khóa tài khoản học viên này không?'
       )
     )
       return
 
     try {
       await axios.patch(`/admin/users/${selectedStudent._id}/${action}`)
-
       await fetchStudents()
 
       alert(
         isActive
-          ? 'Student account has been locked.'
-          : 'Student account has been unlocked.'
+          ? 'Tài khoản học viên đã bị khóa.'
+          : 'Tài khoản học viên đã được mở khóa.'
       )
 
       closeModal()
     } catch (err) {
-      alert('Operation failed.')
+      alert('Thao tác không thành công.')
     }
   }
 
@@ -90,11 +89,11 @@ export default function StudentList() {
       {/* Table */}
       {loading ? (
         <div className="flex justify-center items-center h-40">
-          <p>Loading...</p>
+          <p>Đang tải...</p>
         </div>
       ) : students.length === 0 ? (
         <div className="text-center text-gray-400 py-10">
-          <p>No students found.</p>
+          <p>Không tìm thấy học viên nào.</p>
         </div>
       ) : (
         <div className="bg-slate-800 rounded-lg overflow-hidden shadow-md">
@@ -105,10 +104,11 @@ export default function StudentList() {
                 <th className="px-6 py-3 text-left">Email</th>
                 <th className="px-6 py-3 text-left">Giới tính</th>
                 <th className="px-6 py-3 text-left">Mục tiêu</th>
-                <th className="px-6 py-3 text-left">Trạng Thái</th>
-                <th className="px-6 py-3 text-left">Hành động</th>
+                <th className="px-6 py-3 text-left">Trạng thái</th>
+                <th className="px-6 py-3 text-left">Thao tác</th>
               </tr>
             </thead>
+
             <tbody>
               {pageRows.map((s, index) => (
                 <tr
@@ -143,11 +143,9 @@ export default function StudentList() {
                   </td>
                   <td className="px-6 py-3">
                     <span
-                      className={`${
-                        s.isActive ? 'text-green-400' : 'text-red-400'
-                      }`}
+                      className={s.isActive ? 'text-green-400' : 'text-red-400'}
                     >
-                      {s.isActive ? 'Active' : 'Banned'}
+                      {s.isActive ? 'Hoạt động' : 'Đã khóa'}
                     </span>
                   </td>
                   <td className="px-6 py-3">
@@ -217,13 +215,13 @@ export default function StudentList() {
                   </h3>
                   <p>ID: {selectedStudent._id}</p>
                   <p>Email: {selectedStudent.email || '—'}</p>
-                  <p>Phone: {selectedStudent.phone || '—'}</p>
+                  <p>Số điện thoại: {selectedStudent.phone || '—'}</p>
                   <p>Giới tính: {selectedStudent.gender || '—'}</p>
                   {selectedStudent.dob && (
                     <p>
-                      DOB:{' '}
+                      Ngày sinh:{' '}
                       {new Date(selectedStudent.dob).toLocaleDateString(
-                        'en-GB'
+                        'vi-VN'
                       )}
                     </p>
                   )}
@@ -236,7 +234,7 @@ export default function StudentList() {
                           : 'text-red-400'
                       }
                     >
-                      {selectedStudent.isActive ? 'Active' : 'Locked'}
+                      {selectedStudent.isActive ? 'Hoạt động' : 'Đã khóa'}
                     </span>
                   </p>
                   <p>Vai trò: {selectedStudent.role}</p>
@@ -275,54 +273,20 @@ export default function StudentList() {
                 )}
               </div>
 
-              {selectedStudent.home && (
-                <div>
-                  <p className="font-semibold mt-3">🏠 Home:</p>
-                  {selectedStudent.home.address ? (
-                    <p>Địa chỉ: {selectedStudent.home.address}</p>
-                  ) : (
-                    <p>Địa chỉ chưa cập nhật.</p>
-                  )}
-                  {selectedStudent.home.location?.coordinates?.length ? (
-                    <p>
-                      Coordinates:{' '}
-                      {selectedStudent.home.location.coordinates.join(', ')}
-                    </p>
-                  ) : null}
-                </div>
-              )}
-
               <div>
-                <p className="font-semibold mt-3">📍 Địa chỉ mặc định:</p>
-                {selectedStudent.defaultLocation ? (
-                  <div>
-                    <p>
-                      Coordinates:{' '}
-                      {selectedStudent.defaultLocation.coordinates.join(', ')}
-                    </p>
-                    {selectedStudent.defaultLocation.address && (
-                      <p>Địa chỉ: {selectedStudent.defaultLocation.address}</p>
-                    )}
-                  </div>
-                ) : (
-                  <p>Chưa cập nhật.</p>
-                )}
-              </div>
-
-              <div>
-                <p className="font-semibold mt-3">🕒 Ngày hoạt động:</p>
+                <p className="font-semibold mt-3">🕒 Thông tin tài khoản:</p>
                 <p>
-                  Bắt đầu:{' '}
-                  {new Date(selectedStudent.createdAt).toLocaleString('en-GB')}
+                  Ngày đăng ký:{' '}
+                  {new Date(selectedStudent.createdAt).toLocaleString('vi-VN')}
                 </p>
                 <p>
-                  Cập nhật:{' '}
-                  {new Date(selectedStudent.updatedAt).toLocaleString('en-GB')}
+                  Cập nhật lần cuối:{' '}
+                  {new Date(selectedStudent.updatedAt).toLocaleString('vi-VN')}
                 </p>
               </div>
             </div>
 
-            {/* Footer + Ban / Unban */}
+            {/* Footer */}
             <div className="p-4 border-t border-slate-700 flex justify-end gap-3">
               <button
                 onClick={handleBanToggle}
