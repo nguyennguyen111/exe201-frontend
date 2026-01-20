@@ -9,7 +9,7 @@ import { Link } from 'react-router-dom';
 const schema = yup.object().shape({
   phone: yup
     .string()
-    .required('Phone number is required')
+    .required('Số Điện Thoại không hợp lệ')
     .matches(/^0\d{9}$/, 'Invalid phone number format'),
 });
 
