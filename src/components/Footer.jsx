@@ -5,13 +5,13 @@ export default function Footer() {
         {/* Column 1: Logo + intro */}
         <div>
           <h3 className="text-2xl font-extrabold tracking-wide">
-            <span className="text-orange-500">Fit</span>
-            <span className="text-white">Link</span>
+            <span className="text-orange-500">FIT</span>
+            <span className="text-white">NESSEASY</span>
             <span className="text-orange-500">.</span>
           </h3>
           <p className="mt-3 leading-relaxed text-sm">
-            Nền tảng kết nối bạn với huấn luyện viên cá nhân, lộ trình tập luyện
-            và dinh dưỡng khoa học để đạt được body mơ ước.
+            The platform connects you with personal trainers, workout plans, and
+            scientifically-based nutrition to help you achieve your dream body.
           </p>
           <div className="mt-4 flex gap-4 text-gray-300">
             {/* Facebook */}
@@ -31,36 +31,60 @@ export default function Footer() {
 
         {/* Column 2: Programs */}
         <div>
-          <h4 className="text-white font-semibold mb-4">Chương trình</h4>
+          <h4 className="text-white font-semibold mb-4">Programme</h4>
           <ul className="space-y-2 text-sm">
-            <li><a href="/programs" className="hover:text-orange-500">Giảm mỡ toàn thân</a></li>
-            <li><a href="/programs" className="hover:text-orange-500">Tăng cơ &amp; sức mạnh</a></li>
-            <li><a href="/programs" className="hover:text-orange-500">Gói Online Coaching</a></li>
+            <li>
+              <a href="/programs" className="hover:text-orange-500">
+                Reduce body fat
+              </a>
+            </li>
+            <li>
+              <a href="/programs" className="hover:text-orange-500">
+                Muscle gain&amp; Power
+              </a>
+            </li>
+            <li>
+              <a href="/programs" className="hover:text-orange-500">
+                Online Coaching Package
+              </a>
+            </li>
           </ul>
         </div>
 
         {/* Column 3: Support */}
         <div>
-          <h4 className="text-white font-semibold mb-4">Hỗ trợ</h4>
+          <h4 className="text-white font-semibold mb-4">Support</h4>
           <ul className="space-y-2 text-sm">
-            <li><a href="/contact" className="hover:text-orange-500">Liên hệ &amp; đặt lịch</a></li>
-            <li><a href="/pricing" className="hover:text-orange-500">Bảng giá &amp; gói tập</a></li>
-            <li><a href="#" className="hover:text-orange-500">Câu hỏi thường gặp</a></li>
+            <li>
+              <a href="/contact" className="hover:text-orange-500">
+                Contact&amp; Booking
+              </a>
+            </li>
+            <li>
+              <a href="/pricing" className="hover:text-orange-500">
+                Contact &amp; Package
+              </a>
+            </li>
+            <li>
+              <a href="#" className="hover:text-orange-500">
+                Frequently asked questions
+              </a>
+            </li>
           </ul>
         </div>
 
         {/* Column 4: Contact */}
         <div>
-          <h4 className="text-white font-semibold mb-4">Thông tin liên hệ</h4>
+          <h4 className="text-white font-semibold mb-4">Contact information</h4>
           <ul className="space-y-2 text-sm">
             <li className="flex items-center gap-2">
               <span>📞</span> 1900 888 999
             </li>
             <li className="flex items-center gap-2">
-              <span>✉️</span> support@fitlink.vn
+              <span>✉️</span> support@fitnesseasy.vn
             </li>
             <li className="flex items-center gap-2">
-              <span>📍</span>  Việt Nam
+              <span>📍</span> Việt Nam
             </li>
           </ul>
         </div>
@@ -68,8 +92,8 @@ export default function Footer() {
 
       {/* Copyright */}
       <div className="mt-10 border-t border-gray-800 pt-6 text-center text-gray-500 text-xs md:text-sm">
-        © {new Date().getFullYear()} FitLink. All rights reserved.
+        © {new Date().getFullYear()} FITNESSEASY. All rights reserved.
       </div>
     </footer>
-  );
+  )
 }

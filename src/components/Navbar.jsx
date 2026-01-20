@@ -35,10 +35,10 @@ export default function Navbar() {
   const handleClickLogout = async () => {
     try {
       await logout()
-      toast.success('Logout Successful!')
+      toast.success('Đăng xuất thành công')
       navigate('/login')
     } catch (error) {
-      console.error('Logout failed:', error)
+      console.error('Đăng xuất thất bại:', error)
     }
   }
 
@@ -49,7 +49,7 @@ export default function Navbar() {
         to="/"
         className="text-2xl md:text-3xl font-extrabold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-700"
       >
-        FitLink<span className="text-gray-900">.</span>
+        FITNESSEASY<span className="text-gray-900">.</span>
       </Link>
 
       {/* NAVIGATION */}
@@ -60,24 +60,14 @@ export default function Navbar() {
         >
           Home
         </Link>
-        <Link
-          to="/programs"
-          className="relative hover:text-orange-500 transition-colors duration-200 after:content-[''] after:absolute after:w-0 after:h-[2px] after:left-0 after:-bottom-1 after:bg-orange-500 hover:after:w-full after:transition-all after:duration-300"
-        >
-          Programs
-        </Link>
+
         <Link
           to="/list-pt"
           className="relative hover:text-orange-500 transition-colors duration-200 after:content-[''] after:absolute after:w-0 after:h-[2px] after:left-0 after:-bottom-1 after:bg-orange-500 hover:after:w-full after:transition-all after:duration-300"
         >
           Trainers
         </Link>
-        <Link
-          to="/pricing"
-          className="relative hover:text-orange-500 transition-colors duration-200 after:content-[''] after:absolute after:w-0 after:h-[2px] after:left-0 after:-bottom-1 after:bg-orange-500 hover:after:w-full after:transition-all after:duration-300"
-        >
-          Pricing
-        </Link>
+
         <Link
           to="/about"
           className="relative hover:text-orange-500 transition-colors duration-200 after:content-[''] after:absolute after:w-0 after:h-[2px] after:left-0 after:-bottom-1 after:bg-orange-500 hover:after:w-full after:transition-all after:duration-300"
@@ -122,15 +112,15 @@ export default function Navbar() {
           {isProfileOpen && (
             <div className="absolute right-0 top-full mt-2 w-56 bg-white border rounded-lg shadow-xl text-gray-700 z-[9999]">
               <ul className="py-1">
-                 <li
-        className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-        onClick={() => {
-          navigate('/student/dashboard')
-          setIsProfileOpen(false)
-        }}
-      >
-        Dashboard
-      </li>
+                <li
+                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                  onClick={() => {
+                    navigate('/student/dashboard')
+                    setIsProfileOpen(false)
+                  }}
+                >
+                  Bảng thống kê
+                </li>
                 <li
                   className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
                   onClick={() => {
@@ -138,7 +128,7 @@ export default function Navbar() {
                     setIsProfileOpen(false)
                   }}
                 >
-                  Profile
+                  Hồ sơ
                 </li>
                 <li
                   className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
@@ -147,7 +137,7 @@ export default function Navbar() {
                     setIsProfileOpen(false)
                   }}
                 >
-                  My Packages
+                  Gói tập
                 </li>
 
                 <li
@@ -157,7 +147,7 @@ export default function Navbar() {
                     setShowDropdown(false)
                   }}
                 >
-                  My Training Schedule
+                  Lịch tập
                 </li>
                 <li
                   className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
@@ -166,10 +156,7 @@ export default function Navbar() {
                     setIsProfileOpen(false)
                   }}
                 >
-                  My Messages
-                </li>
-                <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
-                  Support
+                  Tin nhắn
                 </li>
                 <li
                   className="px-4 py-2 hover:bg-gray-100 cursor-pointer text-red-600 font-medium"
@@ -179,7 +166,7 @@ export default function Navbar() {
                     handleClickLogout()
                   }}
                 >
-                  Logout
+                  Đăng xuất
                 </li>
               </ul>
             </div>

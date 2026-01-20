@@ -30,7 +30,7 @@ export default function TopPTChart({ data }) {
       "
     >
       <div className="text-xs uppercase tracking-wide text-gray-400 mb-3">
-        Top 5 PT (by completed sessions)
+        Top 5 huấn luyện viên cá nhân (theo số buổi tập đã hoàn thành)
       </div>
 
       <svg width="100%" height={height} viewBox={`0 0 ${chartWidth} ${height}`}>
@@ -73,7 +73,7 @@ export default function TopPTChart({ data }) {
       {/* Nếu chỉ có 1 PT */}
       {data.length === 1 && (
         <p className="text-gray-500 text-xs mt-2">
-          Only 1 PT has completed sessions.
+          Chỉ có 1 học viên đã hoàn thành các buổi tập.
         </p>
       )}
     </div>

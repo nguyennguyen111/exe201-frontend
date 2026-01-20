@@ -1,53 +1,53 @@
-import { Routes, Route, Navigate } from "react-router-dom";
-import LoginPage from "../pages/LoginPage";
-import HomePage from "~/pages/student/HomePage";
-import PrivateRoute from "./PrivateRoute";
-import AboutPage from "~/pages/student/AboutPage";
-import RegisterPage from "~/pages/RegisterPage";
-import NewsPage from "~/pages/student/NewsPage";
-import ContactPage from "~/pages/student/ContactPage";
-import UserProfile from "~/pages/student/UserProfile";
-import UnauthorizedPage from "~/pages/UnauthorizedPage";
-import VerifyEmail from "~/pages/VerifyEmail";
-import PTList from "~/pages/student/PTList";
-import ManagerUser from "../pages/admin/managerUser/ManagerUser";
-import UserDetail from "../pages/admin/managerUser/UserDetail";
+import { Routes, Route, Navigate } from 'react-router-dom'
+import LoginPage from '../pages/LoginPage'
+import HomePage from '~/pages/student/HomePage'
+import PrivateRoute from './PrivateRoute'
+import AboutPage from '~/pages/student/AboutPage'
+import RegisterPage from '~/pages/RegisterPage'
+import NewsPage from '~/pages/student/NewsPage'
+import ContactPage from '~/pages/student/ContactPage'
+import UserProfile from '~/pages/student/UserProfile'
+import UnauthorizedPage from '~/pages/UnauthorizedPage'
+import VerifyEmail from '~/pages/VerifyEmail'
+import PTList from '~/pages/student/PTList'
+import ManagerUser from '../pages/admin/managerUser/ManagerUser'
+import UserDetail from '../pages/admin/managerUser/UserDetail'
 
-import ResetPasswordPage from "~/pages/ResetPasswordPage";
-import ForgotPasswordPage from "~/pages/ForgotPasswordPage";
-import DashboardPage from "~/pages/admin/dashboardAdmin/DashboardPage";
-import PTDashboard from "~/pages/pt/PTDashboard";
-import PTPackages from "~/pages/pt/PTPackages";
-import PTProfile from "~/pages/pt/PTProfile";
-import PTDetail from "~/pages/student/PTDetail";
-import PTMessagePage from "~/pages/pt/PTMessagePage";
-import PaymentResult from "~/pages/payment/PaymentResult";
-import MyCalendar from "~/pages/calendar/MyCalendar";
-import PTStudents from "~/pages/pt/PTStudent";
-import PTListAdmin from "~/pages/admin/managerUser/PTList";
-import StudentListAdmin from "~/pages/admin/managerUser/StudentList";
-import AdminLayout from "~/layouts/AdminLayout";
-import SearchPTs from "~/pages/student/SearchPTs";
-import PTCalendarPage from "~/pages/pt/PTCalendarPage";
-import PTRequestList from "~/pages/admin/PTRequestList";
-import PTRequestDetail from "~/pages/admin/PTRequestDetail";
-import PTCreatePackage from "~/pages/pt/PTCreatePackage";
-import PTSchedule from "~/pages/pt/PTSchedule";
-import TrainingCalendar from "~/components/TrainingCalendar";
-import MessagePage from "~/pages/MessagePage";
-import ChatAIPage from "~/pages/AIChatPage";
-import BookingWizard from "~/pages/booking/BookingWizard";
-import NotificationsPage from "~/pages/student/NotificationsPage";
-import PTPackageDetail from "~/pages/pt/PTPackageDetail";
-import PTPackageEdit from "~/pages/pt/PTPackageEdit";
-import PTWallet from "~/pages/pt/PTWalletPage";
-import AdminPayouts from "~/pages/admin/AdminPayouts";
-import PTMaterialsPage from "~/pages/pt/PTMaterialsPage";
-import PTFeedback from "~/pages/pt/PTFeedbackPage";
-import PTApprovalPage from "~/pages/pt/PTApprovalPage";
-import MyPackage from "~/components/MyPackage";
-import Transactions from "~/pages/admin/Transactions";
-import StudentDashboard from "~/pages/student/StudentDashboard";
+import ResetPasswordPage from '~/pages/ResetPasswordPage'
+import ForgotPasswordPage from '~/pages/ForgotPasswordPage'
+import DashboardPage from '~/pages/admin/dashboardAdmin/DashboardPage'
+import PTDashboard from '~/pages/pt/PTDashboard'
+import PTPackages from '~/pages/pt/PTPackages'
+import PTProfile from '~/pages/pt/PTProfile'
+import PTDetail from '~/pages/student/PTDetail'
+import PTMessagePage from '~/pages/pt/PTMessagePage'
+import PaymentResult from '~/pages/payment/PaymentResult'
+import MyCalendar from '~/pages/calendar/MyCalendar'
+import PTStudents from '~/pages/pt/PTStudent'
+import PTListAdmin from '~/pages/admin/managerUser/PTList'
+import StudentListAdmin from '~/pages/admin/managerUser/StudentList'
+import AdminLayout from '~/layouts/AdminLayout'
+import SearchPTs from '~/pages/student/SearchPTs'
+import PTCalendarPage from '~/pages/pt/PTCalendarPage'
+import PTRequestList from '~/pages/admin/PTRequestList'
+import PTRequestDetail from '~/pages/admin/PTRequestDetail'
+import PTCreatePackage from '~/pages/pt/PTCreatePackage'
+import PTSchedule from '~/pages/pt/PTSchedule'
+import TrainingCalendar from '~/components/TrainingCalendar'
+import MessagePage from '~/pages/MessagePage'
+import ChatAIPage from '~/pages/AIChatPage'
+import BookingWizard from '~/pages/booking/BookingWizard'
+import NotificationsPage from '~/pages/student/NotificationsPage'
+import PTPackageDetail from '~/pages/pt/PTPackageDetail'
+import PTPackageEdit from '~/pages/pt/PTPackageEdit'
+import PTWallet from '~/pages/pt/PTWalletPage'
+import AdminPayouts from '~/pages/admin/AdminPayouts'
+import PTMaterialsPage from '~/pages/pt/PTMaterialsPage'
+import PTFeedback from '~/pages/pt/PTFeedbackPage'
+import PTApprovalPage from '~/pages/pt/PTApprovalPage'
+import MyPackage from '~/components/MyPackage'
+import Transactions from '~/pages/admin/Transactions'
+import StudentDashboard from '~/pages/student/StudentDashboard'
 export default function AppRouter() {
   return (
     <Routes>
@@ -63,7 +63,7 @@ export default function AppRouter() {
       <Route
         path="/profile"
         element={
-          <PrivateRoute allowedRoles={["student", "pt"]}>
+          <PrivateRoute allowedRoles={['student', 'pt']}>
             <UserProfile />
           </PrivateRoute>
         }
@@ -77,7 +77,7 @@ export default function AppRouter() {
       <Route
         path="/chat"
         element={
-          <PrivateRoute allowedRoles={["student"]}>
+          <PrivateRoute allowedRoles={['student']}>
             <MessagePage />
           </PrivateRoute>
         }
@@ -85,7 +85,7 @@ export default function AppRouter() {
       <Route
         path="/chat/:ptId"
         element={
-          <PrivateRoute allowedRoles={["student"]}>
+          <PrivateRoute allowedRoles={['student']}>
             <MessagePage />
           </PrivateRoute>
         }
@@ -101,7 +101,7 @@ export default function AppRouter() {
       <Route
         path="/admin"
         element={
-          <PrivateRoute allowedRoles={["admin"]}>
+          <PrivateRoute allowedRoles={['admin']}>
             <DashboardPage />
           </PrivateRoute>
         }
@@ -110,7 +110,7 @@ export default function AppRouter() {
       <Route
         path="/admin-transactions"
         element={
-          <PrivateRoute allowedRoles={["admin"]}>
+          <PrivateRoute allowedRoles={['admin']}>
             <AdminLayout>
               <Transactions />
             </AdminLayout>
@@ -121,7 +121,7 @@ export default function AppRouter() {
       <Route
         path="/admin/users/pts"
         element={
-          <PrivateRoute allowedRoles={["admin"]}>
+          <PrivateRoute allowedRoles={['admin']}>
             <AdminLayout>
               <PTListAdmin />
             </AdminLayout>
@@ -131,7 +131,7 @@ export default function AppRouter() {
       <Route
         path="/admin/users/students"
         element={
-          <PrivateRoute allowedRoles={["admin"]}>
+          <PrivateRoute allowedRoles={['admin']}>
             <AdminLayout>
               <StudentListAdmin />
             </AdminLayout>
@@ -146,23 +146,16 @@ export default function AppRouter() {
       <Route
         path="/pt/dashboard"
         element={
-          <PrivateRoute allowedRoles={["pt"]}>
+          <PrivateRoute allowedRoles={['pt']}>
             <PTDashboard />
           </PrivateRoute>
         }
       />
-      {/* <Route
-        path="/pt/schedule"
-        element={
-          <PrivateRoute allowedRoles={['pt']}>
-            <PTCalendarPage />
-          </PrivateRoute>
-        }
-      /> */}
+
       <Route
         path="/pt/packages"
         element={
-          <PrivateRoute allowedRoles={["pt"]}>
+          <PrivateRoute allowedRoles={['pt']}>
             <PTPackages />
           </PrivateRoute>
         }
@@ -170,7 +163,7 @@ export default function AppRouter() {
       <Route
         path="/pt/packages/:packageId"
         element={
-          <PrivateRoute allowedRoles={["pt"]}>
+          <PrivateRoute allowedRoles={['pt']}>
             <PTPackageDetail />
           </PrivateRoute>
         }
@@ -178,7 +171,7 @@ export default function AppRouter() {
       <Route
         path="/pt/packages/:packageId/edit"
         element={
-          <PrivateRoute allowedRoles={["pt"]}>
+          <PrivateRoute allowedRoles={['pt']}>
             <PTPackageEdit />
           </PrivateRoute>
         }
@@ -186,7 +179,7 @@ export default function AppRouter() {
       <Route
         path="/pt/packages/new"
         element={
-          <PrivateRoute allowedRoles={["pt"]}>
+          <PrivateRoute allowedRoles={['pt']}>
             <PTCreatePackage />
           </PrivateRoute>
         }
@@ -194,7 +187,7 @@ export default function AppRouter() {
       <Route
         path="/pt/profile"
         element={
-          <PrivateRoute allowedRoles={["pt"]}>
+          <PrivateRoute allowedRoles={['pt']}>
             <PTProfile />
           </PrivateRoute>
         }
@@ -202,7 +195,7 @@ export default function AppRouter() {
       <Route
         path="/pt/materials"
         element={
-          <PrivateRoute allowedRoles={["pt"]}>
+          <PrivateRoute allowedRoles={['pt']}>
             <PTMaterialsPage />
           </PrivateRoute>
         }
@@ -219,7 +212,7 @@ export default function AppRouter() {
       <Route
         path="/pt/chat"
         element={
-          <PrivateRoute allowedRoles={["pt"]}>
+          <PrivateRoute allowedRoles={['pt']}>
             <PTMessagePage />
           </PrivateRoute>
         }
@@ -228,5 +221,5 @@ export default function AppRouter() {
       <Route path="/chat" element={<MessagePage />} />
       <Route path="/student/dashboard" element={<StudentDashboard />} />
     </Routes>
-  );
+  )
 }

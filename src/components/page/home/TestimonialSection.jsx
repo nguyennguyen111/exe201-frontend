@@ -1,33 +1,32 @@
 // src/components/home/TestimonialSection.jsx
-import { motion } from "framer-motion";
-import SectionWrapper from "~/components/SectionWrapper";
+import { motion } from 'framer-motion'
+import SectionWrapper from '~/components/SectionWrapper'
 
 const reviewVariants = {
   hidden: { opacity: 0, y: 30 },
   visible: (i) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.15, duration: 0.45 },
-  }),
-};
+    transition: { delay: i * 0.15, duration: 0.45 }
+  })
+}
 
 export default function TestimonialSection() {
   const reviews = [
     {
-      name: "Lan Anh",
+      name: 'Lan Anh',
       content:
-        "Chỉ sau 8 tuần, mình giảm 6kg & siết body rõ rệt. PT theo rất sát!",
+        'Chỉ sau 8 tuần, mình giảm 6kg & siết body rõ rệt. PT theo rất sát!'
     },
     {
-      name: "Văn Nam",
-      content: "Lần đầu tập online nhưng hiệu quả bất ngờ. Lịch linh hoạt.",
+      name: 'Văn Nam',
+      content: 'Lần đầu tập online nhưng hiệu quả bất ngờ. Lịch linh hoạt.'
     },
     {
-      name: "Minh Tuấn",
-      content:
-        "PT nhiệt tình, giải đáp nhanh. Lộ trình phù hợp dân văn phòng.",
-    },
-  ];
+      name: 'Minh Tuấn',
+      content: 'PT nhiệt tình, giải đáp nhanh. Lộ trình phù hợp dân văn phòng.'
+    }
+  ]
 
   return (
     <SectionWrapper className="py-20 bg-white">
@@ -39,7 +38,7 @@ export default function TestimonialSection() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.45 }}
         >
-          Học viên nói gì về FitLink?
+          What do students say about FITNESSEASY?
         </motion.h2>
         <motion.p
           className="text-center text-gray-600 mb-10"
@@ -48,7 +47,7 @@ export default function TestimonialSection() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.4, delay: 0.1 }}
         >
-          Được hàng trăm học viên tin tưởng & sử dụng hằng ngày.
+          Trusted and used daily by hundreds of students..
         </motion.p>
 
         <div className="grid md:grid-cols-3 gap-6">
@@ -69,5 +68,5 @@ export default function TestimonialSection() {
         </div>
       </div>
     </SectionWrapper>
-  );
+  )
 }

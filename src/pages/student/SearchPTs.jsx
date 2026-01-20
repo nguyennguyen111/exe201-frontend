@@ -1,114 +1,144 @@
 // src/pages/SearchPTs.jsx
-import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { searchPTs } from "~/services/searchService";
-import { PackageTagLabels } from "~/domain/enum";
-import MainLayout from "~/layouts/MainLayout";
+import React, { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { searchPTs } from '~/services/searchService'
+import { PackageTagLabels } from '~/domain/enum'
+import MainLayout from '~/layouts/MainLayout'
 
 const modeLabels = {
   atPtGym: "Tại PT's Gym",
-  atClient: "Tại nhà khách",
-  atOtherGym: "Gym khác",
-};
+  atClient: 'Tại nhà khách',
+  atOtherGym: 'Gym khác'
+}
 
 export default function SearchPTs() {
-  const navigate = useNavigate();
-  const [pts, setPTs] = useState([]);
-  const [availableAt, setAvailableAt] = useState("");
-  const [sortBy, setSortBy] = useState("best");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [page, setPage] = useState(1);
-  const [limit, setLimit] = useState(9);
-  const [total, setTotal] = useState(0);
+  const navigate = useNavigate()
+  const [pts, setPTs] = useState([])
+  const [availableAt, setAvailableAt] = useState('')
+  const [sortBy, setSortBy] = useState('best')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [page, setPage] = useState(1)
+  const [limit, setLimit] = useState(9)
+  const [total, setTotal] = useState(0)
 
   // Location + mode
-  const [showLocationScreen, setShowLocationScreen] = useState(false);
-  const [area, setArea] = useState("");
-  const [selectedMode, setSelectedMode] = useState("");
-  const [detecting, setDetecting] = useState(false);
-  const [detectedInfo, setDetectedInfo] = useState("");
-  const [coords, setCoords] = useState("");
-  const [showFallback, setShowFallback] = useState(false);
+  const [showLocationScreen, setShowLocationScreen] = useState(false)
+  const [area, setArea] = useState('')
+  const [selectedMode, setSelectedMode] = useState('')
+  const [detecting, setDetecting] = useState(false)
+  const [detectedInfo, setDetectedInfo] = useState('')
+  const [coords, setCoords] = useState('')
+  const [showFallback, setShowFallback] = useState(false)
 
   // Search by name + goals
-  const [name, setName] = useState("");
-  const [goal, setGoal] = useState("");
+  const [name, setName] = useState('')
+  const [goal, setGoal] = useState('')
 
   // Provinces
   const provinces = [
-    "An Giang", "Bắc Ninh", "Cà Mau", "Cần Thơ", "Cao Bằng", "Đà Nẵng", "Đắk Lắk", "Điện Biên",
-    "Đồng Nai", "Đồng Tháp", "Gia Lai", "Hà Nội", "Hà Tĩnh", "Hải Phòng", "Hưng Yên",
-    "Khánh Hòa", "Lai Châu", "Lâm Đồng", "Lạng Sơn", "Lào Cai", "Nghệ An", "Ninh Bình",
-    "Phú Thọ", "Quảng Ngãi", "Quảng Ninh", "Quảng Trị", "Sơn La", "Tây Ninh", "Thái Nguyên",
-    "Thanh Hóa", "Huế", "Tuyên Quang", "Vĩnh Long", "Hồ Chí Minh",
-  ];
+    'An Giang',
+    'Bắc Ninh',
+    'Cà Mau',
+    'Cần Thơ',
+    'Cao Bằng',
+    'Đà Nẵng',
+    'Đắk Lắk',
+    'Điện Biên',
+    'Đồng Nai',
+    'Đồng Tháp',
+    'Gia Lai',
+    'Hà Nội',
+    'Hà Tĩnh',
+    'Hải Phòng',
+    'Hưng Yên',
+    'Khánh Hòa',
+    'Lai Châu',
+    'Lâm Đồng',
+    'Lạng Sơn',
+    'Lào Cai',
+    'Nghệ An',
+    'Ninh Bình',
+    'Phú Thọ',
+    'Quảng Ngãi',
+    'Quảng Ninh',
+    'Quảng Trị',
+    'Sơn La',
+    'Tây Ninh',
+    'Thái Nguyên',
+    'Thanh Hóa',
+    'Huế',
+    'Tuyên Quang',
+    'Vĩnh Long',
+    'Hồ Chí Minh'
+  ]
 
   // Detect GPS location
   const detectLocation = () => {
     if (!navigator.geolocation) {
-      alert("Geolocation is not supported.");
-      return;
+      alert('Geolocation is not supported.')
+      return
     }
-    setDetecting(true);
+    setDetecting(true)
     navigator.geolocation.getCurrentPosition(
       async (position) => {
-        const { latitude, longitude } = position.coords;
-        const latLon = `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
-        setCoords(latLon);
+        const { latitude, longitude } = position.coords
+        const latLon = `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`
+        setCoords(latLon)
         try {
-          const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}&zoom=10&addressdetails=1&accept-language=en`;
-          const res = await fetch(url);
-          const data = await res.json();
-          const addr = data?.address || {};
-          const line = addr.city || addr.town || addr.state || data?.display_name || "";
-          setDetectedInfo(`Detected: ${line || latLon}`);
+          const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}&zoom=10&addressdetails=1&accept-language=en`
+          const res = await fetch(url)
+          const data = await res.json()
+          const addr = data?.address || {}
+          const line =
+            addr.city || addr.town || addr.state || data?.display_name || ''
+          setDetectedInfo(`Detected: ${line || latLon}`)
         } catch {
-          setDetectedInfo(`Detected coordinates: ${latLon}`);
+          setDetectedInfo(`Detected coordinates: ${latLon}`)
         } finally {
-          setDetecting(false);
+          setDetecting(false)
         }
       },
       () => {
-        alert("Failed to get location permission.");
-        setDetecting(false);
+        alert('Failed to get location permission.')
+        setDetecting(false)
       }
-    );
-  };
+    )
+  }
 
   // Load saved
   useEffect(() => {
-    const savedArea = localStorage.getItem("studentArea");
-    const savedMode = localStorage.getItem("studentMode") || "";
-    const savedCoords = localStorage.getItem("studentCoords") || "";
+    const savedArea = localStorage.getItem('studentArea')
+    const savedMode = localStorage.getItem('studentMode') || ''
+    const savedCoords = localStorage.getItem('studentCoords') || ''
 
     if (savedArea) {
-      setArea(savedArea);
-      setCoords("");
-      localStorage.removeItem("studentCoords");
+      setArea(savedArea)
+      setCoords('')
+      localStorage.removeItem('studentCoords')
     } else if (savedCoords) {
-      setCoords(savedCoords);
+      setCoords(savedCoords)
     }
 
-    if (savedMode) setSelectedMode(savedMode);
+    if (savedMode) setSelectedMode(savedMode)
 
-    setShowLocationScreen(!savedArea && !savedCoords);
-  }, []);
+    setShowLocationScreen(!savedArea && !savedCoords)
+  }, [])
 
   // Save local
   useEffect(() => {
-    if (area) localStorage.setItem("studentArea", area);
-    if (coords) localStorage.setItem("studentCoords", coords);
-    if (selectedMode) localStorage.setItem("studentMode", selectedMode);
-  }, [area, coords, selectedMode]);
+    if (area) localStorage.setItem('studentArea', area)
+    if (coords) localStorage.setItem('studentCoords', coords)
+    if (selectedMode) localStorage.setItem('studentMode', selectedMode)
+  }, [area, coords, selectedMode])
 
   // Fetch PTs
   const fetchPTs = async () => {
-    if (!area && !coords) return;
+    if (!area && !coords) return
 
     try {
-      setLoading(true);
-      setError("");
+      setLoading(true)
+      setError('')
 
       const params = {
         availableAt,
@@ -117,28 +147,28 @@ export default function SearchPTs() {
         page,
         limit,
         modes: selectedMode ? [selectedMode] : [],
-        name,
-      };
+        name
+      }
 
-      if (area) params.area = area;
-      else if (coords) params.coords = coords;
+      if (area) params.area = area
+      else if (coords) params.coords = coords
 
-      const res = await searchPTs(params);
-      const list = res?.items || [];
-      setPTs(list);
-      setTotal(res?.total || 0);
+      const res = await searchPTs(params)
+      const list = res?.items || []
+      setPTs(list)
+      setTotal(res?.total || 0)
 
-      setShowFallback(list.length === 0 && !!coords);
+      setShowFallback(list.length === 0 && !!coords)
     } catch (err) {
-      console.error(err);
-      setError("Failed to load trainers.");
+      console.error(err)
+      setError('Failed to load trainers.')
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   useEffect(() => {
-    if (!showLocationScreen && (area || coords) && selectedMode) fetchPTs();
+    if (!showLocationScreen && (area || coords) && selectedMode) fetchPTs()
   }, [
     availableAt,
     sortBy,
@@ -149,18 +179,18 @@ export default function SearchPTs() {
     area,
     coords,
     selectedMode,
-    showLocationScreen,
-  ]);
+    showLocationScreen
+  ])
 
   const handleConfirmArea = () => {
     if (!area && !coords) {
-      alert("Please select a location (city or GPS).");
-      return;
+      alert('Please select a location (city or GPS).')
+      return
     }
-    setShowLocationScreen(false);
-    setPage(1);
-    fetchPTs();
-  };
+    setShowLocationScreen(false)
+    setPage(1)
+    fetchPTs()
+  }
 
   /* ========== SETUP LOCATION SCREEN ========== */
   if (showLocationScreen) {
@@ -185,10 +215,12 @@ export default function SearchPTs() {
                   <span>Step 1 · Chọn khu vực & chế độ tập</span>
                 </p>
                 <h1 className="text-2xl md:text-3xl font-bold text-slate-900 mb-1">
-                  Tìm <span className="text-orange-600">Personal Trainer</span> gần bạn
+                  Tìm <span className="text-orange-600">Personal Trainer</span>{' '}
+                  gần bạn
                 </h1>
                 <p className="text-sm text-slate-500">
-                  Chọn tỉnh / thành hoặc dùng GPS để chúng mình gợi ý PT phù hợp hơn 🧭
+                  Chọn tỉnh / thành hoặc dùng GPS để chúng mình gợi ý PT phù hợp
+                  hơn 🧭
                 </p>
               </div>
 
@@ -201,10 +233,10 @@ export default function SearchPTs() {
                   <select
                     value={area}
                     onChange={(e) => {
-                      setArea(e.target.value);
+                      setArea(e.target.value)
                       if (e.target.value) {
-                        setCoords("");
-                        localStorage.removeItem("studentCoords");
+                        setCoords('')
+                        localStorage.removeItem('studentCoords')
                       }
                     }}
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition-shadow"
@@ -240,16 +272,20 @@ export default function SearchPTs() {
                   className="flex-1 inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 disabled:opacity-60 text-white py-2.5 rounded-xl text-sm font-semibold shadow-md hover:shadow-lg transition-all"
                 >
                   <span>📡</span>
-                  <span>{detecting ? "Đang xác định vị trí..." : "Dùng vị trí hiện tại"}</span>
+                  <span>
+                    {detecting
+                      ? 'Đang xác định vị trí...'
+                      : 'Dùng vị trí hiện tại'}
+                  </span>
                 </button>
                 <button
                   onClick={() => {
                     if (!coords) {
-                      alert("Chưa có toạ độ để lưu.");
-                      return;
+                      alert('Chưa có toạ độ để lưu.')
+                      return
                     }
-                    localStorage.setItem("studentCoords", coords);
-                    alert(`Đã lưu toạ độ: ${coords}`);
+                    localStorage.setItem('studentCoords', coords)
+                    alert(`Đã lưu toạ độ: ${coords}`)
                   }}
                   className="flex-1 inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-black text-white py-2.5 rounded-xl text-sm font-medium shadow-md hover:shadow-lg transition-all"
                 >
@@ -267,23 +303,24 @@ export default function SearchPTs() {
               </button>
 
               {detectedInfo && (
-                <p className="text-center text-xs text-slate-500 mt-4">{detectedInfo}</p>
+                <p className="text-center text-xs text-slate-500 mt-4">
+                  {detectedInfo}
+                </p>
               )}
             </div>
           </div>
         </div>
       </MainLayout>
-    );
+    )
   }
 
   /* ========== MAIN PAGE ========== */
-  const totalPages = Math.max(1, Math.ceil(total / limit));
+  const totalPages = Math.max(1, Math.ceil(total / limit))
 
   return (
     <MainLayout>
       <div className="min-h-screen bg-gradient-to-b from-orange-50 via-orange-50/70 to-white text-gray-900 px-4 md:px-6 pt-24 pb-12">
         <div className="max-w-7xl mx-auto">
-
           {/* HERO + FILTER trên poster */}
           <section className="relative mb-10 rounded-3xl overflow-hidden shadow-xl">
             {/* Background poster */}
@@ -301,23 +338,23 @@ export default function SearchPTs() {
                 <div className="space-y-1 text-white">
                   <p className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-[11px] font-semibold tracking-wide">
                     <span>🏋️‍♂️</span>
-                    <span>Discover your Personal Trainer</span>
+                    <span>Tìm huấn luyện viên cá nhân phù hợp với bạn</span>
                   </p>
                   <h1 className="text-3xl md:text-4xl font-bold tracking-tight drop-shadow-sm">
-                    Personal Trainers
+                    Huấn luận viên
                   </h1>
                   <p className="text-xs md:text-sm text-white/80">
-                    Khu vực hiện tại:{" "}
+                    Khu vực hiện tại:{' '}
                     <span className="font-semibold">
-                      {area || (coords ? "Dựa trên GPS" : "Chưa chọn")}
-                    </span>{" "}
-                    · Toạ độ:{" "}
+                      {area || (coords ? 'Dựa trên GPS' : 'Chưa chọn')}
+                    </span>{' '}
+                    · Toạ độ:{' '}
                     <span className="font-mono text-[11px]">
-                      {coords || "—"}
-                    </span>{" "}
-                    · Chế độ:{" "}
+                      {coords || '—'}
+                    </span>{' '}
+                    · Chế độ:{' '}
                     <span className="font-semibold">
-                      {selectedMode ? modeLabels[selectedMode] : "Chưa chọn"}
+                      {selectedMode ? modeLabels[selectedMode] : 'Chưa chọn'}
                     </span>
                   </p>
                 </div>
@@ -326,7 +363,7 @@ export default function SearchPTs() {
                   onClick={() => setShowLocationScreen(true)}
                   className="self-start md:self-auto inline-flex items-center gap-2 text-xs md:text-sm text-orange-600 bg-white rounded-full px-3.5 py-1.5 font-medium shadow-md hover:shadow-lg hover:text-orange-700 transition-all"
                 >
-                  ✏️ Change area & mode
+                  ✏️ Thay đổi khu vực và chế độ
                 </button>
               </div>
 
@@ -334,15 +371,15 @@ export default function SearchPTs() {
               <div className="bg-white/90 backdrop-blur-sm border border-white/60 rounded-2xl shadow-lg px-4 py-4 md:px-6 md:py-5 flex flex-wrap gap-3 items-center">
                 <div className="flex items-center gap-2 border-r border-slate-100 pr-3">
                   <span className="hidden md:inline text-xs font-semibold text-slate-500 uppercase tracking-wide">
-                    Search
+                    Tìm
                   </span>
                   <input
                     type="text"
-                    placeholder="Search by name..."
+                    placeholder="Tìm theo tên"
                     value={name}
                     onChange={(e) => {
-                      setName(e.target.value);
-                      setPage(1);
+                      setName(e.target.value)
+                      setPage(1)
                     }}
                     className="bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-2 text-sm shadow-inner focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 min-w-[180px]"
                   />
@@ -351,12 +388,12 @@ export default function SearchPTs() {
                 <select
                   value={goal}
                   onChange={(e) => {
-                    setGoal(e.target.value);
-                    setPage(1);
+                    setGoal(e.target.value)
+                    setPage(1)
                   }}
                   className="bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-2 text-sm min-w-[170px] shadow-inner focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400"
                 >
-                  <option value="">All goals</option>
+                  <option value="">Tất cả mục tiêu</option>
                   {Object.keys(PackageTagLabels).map((key) => (
                     <option key={key} value={key}>
                       {PackageTagLabels[key] || key}
@@ -367,33 +404,35 @@ export default function SearchPTs() {
                 <select
                   value={selectedMode}
                   onChange={(e) => {
-                    setSelectedMode(e.target.value);
-                    setPage(1);
+                    setSelectedMode(e.target.value)
+                    setPage(1)
                   }}
                   className="bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-2 text-sm min-w-[170px] shadow-inner focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400"
                 >
-                  <option value="">All modes</option>
-                  <option value="atPtGym">At PT's Gym</option>
-                  <option value="atClient">At Client's Home / Gym</option>
-                  <option value="atOtherGym">At Other Gym</option>
+                  <option value="">Tất cả</option>
+                  <option value="atPtGym">Tại phòng gym</option>
+                  <option value="atClient">Tại nhà/ phòng gym</option>
+                  <option value="atOtherGym">Phòng gym khác</option>
                 </select>
 
                 <select
                   value={sortBy}
                   onChange={(e) => {
-                    setSortBy(e.target.value);
-                    setPage(1);
+                    setSortBy(e.target.value)
+                    setPage(1)
                   }}
                   className="bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-2 text-sm min-w-[150px] shadow-inner focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400"
                 >
-                  <option value="best">Best match</option>
-                  <option value="rating">Highest rating</option>
-                  <option value="price">Lowest price</option>
+                  <option value="best">Đánh giá</option>
+                  <option value="rating">Đánh giá nhiều nhất</option>
+                  <option value="price">Đánh giá ít nhất</option>
                 </select>
 
                 <div className="ml-auto flex items-center gap-3 text-xs text-slate-500">
                   <span>
-                    {total > 0 ? `${total} trainers found` : "Chọn filter để tìm PT phù hợp"}
+                    {total > 0
+                      ? `${total} huấn luận viên`
+                      : 'Chọn filter để tìm PT phù hợp'}
                   </span>
                 </div>
               </div>
@@ -424,7 +463,9 @@ export default function SearchPTs() {
             </div>
           ) : pts.length === 0 ? (
             <div className="text-center text-slate-500 py-16">
-              <p className="text-lg font-semibold mb-2">Không tìm thấy PT phù hợp 🧐</p>
+              <p className="text-lg font-semibold mb-2">
+                Không tìm thấy PT phù hợp 🧐
+              </p>
               <p className="text-sm text-slate-500 mb-4">
                 Thử đổi khu vực, chế độ tập hoặc bỏ bớt bộ lọc nhé.
               </p>
@@ -432,12 +473,13 @@ export default function SearchPTs() {
               {showFallback && (
                 <div className="mt-2">
                   <p className="text-xs mb-3">
-                    Không có PT nào gần bạn theo GPS. Bạn có thể chuyển sang tìm theo tỉnh / thành.
+                    Không có PT nào gần bạn theo GPS. Bạn có thể chuyển sang tìm
+                    theo tỉnh / thành.
                   </p>
                   <button
                     onClick={() => {
-                      setCoords("");
-                      fetchPTs();
+                      setCoords('')
+                      fetchPTs()
                     }}
                     className="px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white rounded-full text-sm shadow-md hover:shadow-lg transition-all"
                   >
@@ -450,18 +492,18 @@ export default function SearchPTs() {
             <>
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3 max-w-5xl w-full">
                 {pts.map((pt, index) => {
-                  const rating = pt.ratingAvg || 0;
-                  const ratingRounded = Math.round(rating);
-                  const ratingCount = pt.ratingCount || 0;
+                  const rating = pt.ratingAvg || 0
+                  const ratingRounded = Math.round(rating)
+                  const ratingCount = pt.ratingCount || 0
 
-                  const modes = [];
-                  if (pt.deliveryModes?.atPtGym) modes.push("atPtGym");
-                  if (pt.deliveryModes?.atClient) modes.push("atClient");
-                  if (pt.deliveryModes?.atOtherGym) modes.push("atOtherGym");
+                  const modes = []
+                  if (pt.deliveryModes?.atPtGym) modes.push('atPtGym')
+                  if (pt.deliveryModes?.atClient) modes.push('atClient')
+                  if (pt.deliveryModes?.atOtherGym) modes.push('atOtherGym')
 
                   const priceText = pt.lowestPricePerSession
-                    ? `${Number(pt.lowestPricePerSession).toLocaleString("vi-VN")}₫ / buổi`
-                    : "Giá: liên hệ";
+                    ? `${Number(pt.lowestPricePerSession).toLocaleString('vi-VN')}₫ / buổi`
+                    : 'Giá: liên hệ'
 
                   return (
                     <article
@@ -475,7 +517,7 @@ export default function SearchPTs() {
                           src={
                             pt.coverImage ||
                             pt.userInfo?.avatar ||
-                            "https://placehold.co/600x360"
+                            'https://placehold.co/600x360'
                           }
                           alt={pt.userInfo?.name}
                           className="w-full h-44 object-cover object-top transition-transform duration-500 group-hover:scale-105"
@@ -502,7 +544,7 @@ export default function SearchPTs() {
                             src={
                               pt.userInfo?.avatar ||
                               pt.coverImage ||
-                              "https://placehold.co/120x120"
+                              'https://placehold.co/120x120'
                             }
                             alt="avatar"
                             className="h-full w-full object-cover object-top"
@@ -517,12 +559,12 @@ export default function SearchPTs() {
                           <div className="flex items-start justify-between gap-3">
                             <div>
                               <h3 className="text-base font-semibold text-slate-900 truncate">
-                                {pt.userInfo?.name || "Unnamed Trainer"}
+                                {pt.userInfo?.name || 'Unnamed Trainer'}
                               </h3>
                               <p className="text-xs text-slate-500 mt-0.5">
                                 {pt.yearsExperience
                                   ? `${pt.yearsExperience}+ năm kinh nghiệm`
-                                  : "PT cá nhân"}
+                                  : 'PT cá nhân'}
                               </p>
                             </div>
                           </div>
@@ -534,7 +576,9 @@ export default function SearchPTs() {
                                 <span
                                   key={i}
                                   className={
-                                    i < ratingRounded ? "text-amber-400" : "text-slate-300"
+                                    i < ratingRounded
+                                      ? 'text-amber-400'
+                                      : 'text-slate-300'
                                   }
                                 >
                                   ★
@@ -555,7 +599,7 @@ export default function SearchPTs() {
 
                           {/* Gym + Price */}
                           <p className="mt-2 text-xs text-slate-600 line-clamp-2">
-                            📍 {pt.primaryGym?.name || "Khu vực linh hoạt"}
+                            📍 {pt.primaryGym?.name || 'Khu vực linh hoạt'}
                           </p>
 
                           <p className="mt-1 text-sm font-semibold text-orange-600">
@@ -589,11 +633,11 @@ export default function SearchPTs() {
                           onClick={() => navigate(`/pt/${pt.userInfo?._id}`)}
                           className="mt-4 w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-full py-2.5 text-sm shadow-md hover:shadow-lg transition-all"
                         >
-                          View details
+                          Xem chi tiết
                         </button>
                       </div>
                     </article>
-                  );
+                  )
                 })}
               </div>
 
@@ -608,7 +652,7 @@ export default function SearchPTs() {
                     ← Prev
                   </button>
                   <span className="text-slate-500">
-                    Page <span className="font-semibold">{page}</span> /{" "}
+                    Page <span className="font-semibold">{page}</span> /{' '}
                     <span className="font-semibold">{totalPages}</span>
                   </span>
                   <button
@@ -625,5 +669,5 @@ export default function SearchPTs() {
         </div>
       </div>
     </MainLayout>
-  );
+  )
 }

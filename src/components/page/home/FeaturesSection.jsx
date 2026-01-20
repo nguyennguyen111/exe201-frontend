@@ -2,28 +2,28 @@
 export default function FeaturesSection() {
   const features = [
     {
-      title: "50+ Huấn luyện viên chứng nhận",
-      desc: "PT có bằng cấp & được kiểm duyệt kỹ lưỡng.",
+      title: '96% Client Satisfaction',
+      desc: 'Our Members Love Their Results And Experience.'
     },
     {
-      title: "Lộ trình cá nhân hóa",
-      desc: "Thiết kế theo mục tiêu & lịch sinh hoạt của bạn.",
+      title: '+5 Years Of Experience',
+      desc: 'Trust In Our Proven Track Record Of Transforming.'
     },
     {
-      title: "Theo dõi tiến trình",
-      desc: "Xem báo cáo hằng tuần & chỉ số cải thiện.",
+      title: '+800 Active Members',
+      desc: 'Join Our Thriving Fitness Community.'
     },
     {
-      title: "Tập online hoặc trực tiếp",
-      desc: "Linh hoạt theo nhu cầu & lịch làm việc.",
-    },
-  ];
+      title: 'Tập online hoặc trực tiếp',
+      desc: 'Linh hoạt theo nhu cầu & lịch làm việc.'
+    }
+  ]
 
   return (
     <section className="py-20 bg-gradient-to-b from-white to-orange-50/20">
       <div className="max-w-6xl mx-auto px-4">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-          Vì sao chọn FitLink?
+          Why choose FITNESSEASY?
         </h2>
 
         <div className="grid md:grid-cols-4 gap-6">
@@ -39,5 +39,5 @@ export default function FeaturesSection() {
         </div>
       </div>
     </section>
-  );
+  )
 }

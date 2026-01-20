@@ -1,7 +1,10 @@
 // src/pages/pt/PTStudents.jsx
 import { useEffect, useState } from 'react'
 import PTMainLayout from '~/layouts/pt/PTMainLayout'
-import { listMyStudents, createSessionForStudentPackage } from '~/services/ptStudentService'
+import {
+  listMyStudents,
+  createSessionForStudentPackage
+} from '~/services/ptStudentService'
 import { getMyPackages } from '~/services/packageService'
 import { toast } from 'react-toastify'
 
@@ -25,39 +28,60 @@ function ScheduleModal({ open, onClose, studentPackage, onCreated }) {
   return (
     <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
       <div className="w-full max-w-lg rounded-2xl bg-gray-900 border border-white/10 p-4">
-        <h3 className="text-white font-semibold text-lg mb-3">Tạo lịch cho {studentPackage?.student?.name}</h3>
+        <h3 className="text-white font-semibold text-lg mb-3">
+          Tạo lịch cho {studentPackage?.student?.name}
+        </h3>
 
         <div className="grid gap-3">
           <div>
             <label className="text-sm text-gray-300">Tiêu đề buổi tập</label>
-            <input className="mt-1 w-full rounded-md bg-white/5 border border-white/10 p-2 text-sm text-white"
-              value={title} onChange={e => setTitle(e.target.value)} placeholder="VD: Ngực + Tay trước" />
+            <input
+              className="mt-1 w-full rounded-md bg-white/5 border border-white/10 p-2 text-sm text-white"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="VD: Ngực + Tay trước"
+            />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="text-sm text-gray-300">Bắt đầu</label>
-              <input type="datetime-local"
+              <input
+                type="datetime-local"
                 className="mt-1 w-full rounded-md bg-white/5 border border-white/10 p-2 text-sm text-white"
-                value={startTime} onChange={e => setStartTime(e.target.value)} />
+                value={startTime}
+                onChange={(e) => setStartTime(e.target.value)}
+              />
             </div>
             <div>
               <label className="text-sm text-gray-300">Kết thúc</label>
-              <input type="datetime-local"
+              <input
+                type="datetime-local"
                 className="mt-1 w-full rounded-md bg-white/5 border border-white/10 p-2 text-sm text-white"
-                value={endTime} onChange={e => setEndTime(e.target.value)} />
+                value={endTime}
+                onChange={(e) => setEndTime(e.target.value)}
+              />
             </div>
           </div>
           <div>
-            <label className="text-sm text-gray-300">Ghi chú cho PT (tuỳ chọn)</label>
-            <textarea rows={3}
+            <label className="text-sm text-gray-300">
+              Ghi chú cho PT (tuỳ chọn)
+            </label>
+            <textarea
+              rows={3}
               className="mt-1 w-full rounded-md bg-white/5 border border-white/10 p-2 text-sm text-white"
-              value={ptNote} onChange={e => setPtNote(e.target.value)} />
+              value={ptNote}
+              onChange={(e) => setPtNote(e.target.value)}
+            />
           </div>
         </div>
 
         <div className="mt-4 flex justify-end gap-2">
-          <button className="px-3 py-1.5 text-sm rounded-lg border border-white/10 text-gray-200 hover:bg-white/10"
-            onClick={onClose}>Huỷ</button>
+          <button
+            className="px-3 py-1.5 text-sm rounded-lg border border-white/10 text-gray-200 hover:bg-white/10"
+            onClick={onClose}
+          >
+            Huỷ
+          </button>
           <button
             className="px-3 py-1.5 text-sm rounded-lg bg-orange-500 text-white hover:bg-orange-600 disabled:opacity-60"
             disabled={saving}
@@ -68,12 +92,15 @@ function ScheduleModal({ open, onClose, studentPackage, onCreated }) {
               }
               setSaving(true)
               try {
-                const res = await createSessionForStudentPackage(studentPackage._id, {
-                  title,
-                  startTime: new Date(startTime).toISOString(),
-                  endTime: new Date(endTime).toISOString(),
-                  ptNote
-                })
+                const res = await createSessionForStudentPackage(
+                  studentPackage._id,
+                  {
+                    title,
+                    startTime: new Date(startTime).toISOString(),
+                    endTime: new Date(endTime).toISOString(),
+                    ptNote
+                  }
+                )
                 toast.success('Đã tạo lịch')
                 onCreated?.(res.data)
                 onClose()
@@ -135,28 +162,34 @@ export default function PTStudents() {
     }
   }
 
-  useEffect(() => { loadPackages() }, [])
-  useEffect(() => { loadStudents(1) }, [selectedPackageId, q])
+  useEffect(() => {
+    loadPackages()
+  }, [])
+  useEffect(() => {
+    loadStudents(1)
+  }, [selectedPackageId, q])
 
   return (
     <PTMainLayout>
       <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-xl font-semibold text-white">Students</h1>
+        <h1 className="text-xl font-semibold text-white">Danh sách học viên</h1>
         <div className="flex items-center gap-2">
           <input
             className="rounded-md bg-white/5 border border-white/10 px-3 py-2 text-sm text-white"
-            placeholder="Search name/email…"
+            placeholder="Tìm theo tên/email"
             value={q}
-            onChange={e => setQ(e.target.value)}
+            onChange={(e) => setQ(e.target.value)}
           />
           <select
             className="rounded-md bg-white/5 border border-white/10 px-3 py-2 text-sm text-white"
             value={selectedPackageId}
-            onChange={e => setSelectedPackageId(e.target.value)}
+            onChange={(e) => setSelectedPackageId(e.target.value)}
           >
-            <option value="">— All packages —</option>
-            {packages.map(p => (
-              <option key={p._id} value={p._id}>{p.name}</option>
+            <option value="">Tất cả gói tập</option>
+            {packages.map((p) => (
+              <option key={p._id} value={p._id}>
+                {p.name}
+              </option>
             ))}
           </select>
         </div>
@@ -172,38 +205,55 @@ export default function PTStudents() {
             <table className="w-full text-left text-sm">
               <thead className="text-gray-400">
                 <tr>
-                  <th className="px-3 py-2 font-medium">Student</th>
-                  <th className="px-3 py-2 font-medium">Package</th>
-                  <th className="px-3 py-2 font-medium">Sessions</th>
-                  <th className="px-3 py-2 font-medium">Period</th>
+                  <th className="px-3 py-2 font-medium">Học viên</th>
+                  <th className="px-3 py-2 font-medium">Gói </th>
+                  <th className="px-3 py-2 font-medium">Buổi tập</th>
+                  <th className="px-3 py-2 font-medium">Ngày</th>
                   <th className="px-3 py-2"></th>
                 </tr>
               </thead>
               <tbody>
-                {items.map(sp => (
+                {items.map((sp) => (
                   <tr key={sp._id} className="border-t border-white/5">
                     <td className="px-3 py-2">
                       <div className="flex items-center gap-3">
-                        <img src={sp.student?.avatar} alt="" className="h-8 w-8 rounded-full object-cover" />
+                        <img
+                          src={sp.student?.avatar}
+                          alt=""
+                          className="h-8 w-8 rounded-full object-cover"
+                        />
                         <div>
                           <div className="text-white">{sp.student?.name}</div>
-                          <div className="text-xs text-gray-400">{sp.student?.email}</div>
+                          <div className="text-xs text-gray-400">
+                            {sp.student?.email}
+                          </div>
                         </div>
                       </div>
                     </td>
-                    <td className="px-3 py-2 text-gray-300">{sp.package?.name}</td>
+                    <td className="px-3 py-2 text-gray-300">
+                      {sp.package?.name}
+                    </td>
                     <td className="px-3 py-2 text-gray-300">
                       {sp.remainingSessions}/{sp.totalSessions}
                     </td>
                     <td className="px-3 py-2 text-gray-300">
-                      {sp.startDate ? new Date(sp.startDate).toLocaleDateString() : '—'} → {sp.endDate ? new Date(sp.endDate).toLocaleDateString() : '—'}
+                      {sp.startDate
+                        ? new Date(sp.startDate).toLocaleDateString()
+                        : '—'}{' '}
+                      →{' '}
+                      {sp.endDate
+                        ? new Date(sp.endDate).toLocaleDateString()
+                        : '—'}
                     </td>
                     <td className="px-3 py-2 text-right">
                       <button
                         className="rounded-lg border border-white/10 px-3 py-1 text-xs text-gray-300 hover:bg-white/10"
-                        onClick={() => { setActiveSP(sp); setModalOpen(true) }}
+                        onClick={() => {
+                          setActiveSP(sp)
+                          setModalOpen(true)
+                        }}
                       >
-                        Schedule
+                        Tạo lịch
                       </button>
                     </td>
                   </tr>
@@ -213,19 +263,27 @@ export default function PTStudents() {
 
             {/* pagination đơn giản */}
             <div className="flex items-center justify-between px-3 py-2 text-xs text-gray-400">
-              <div>Total: <span className="text-gray-200">{total}</span></div>
+              <div>
+                Tổng: <span className="text-gray-200">{total}</span>
+              </div>
               <div className="flex items-center gap-1">
                 <button
                   className="rounded border border-white/10 px-2 py-1 text-gray-300 disabled:opacity-50"
                   disabled={page <= 1}
                   onClick={() => loadStudents(page - 1)}
-                >Prev</button>
-                <span className="px-2">Page {page}/{pages}</span>
+                >
+                  Trước
+                </button>
+                <span className="px-2">
+                  Trang {page}/{pages}
+                </span>
                 <button
                   className="rounded border border-white/10 px-2 py-1 text-gray-300 disabled:opacity-50"
                   disabled={page >= pages}
                   onClick={() => loadStudents(page + 1)}
-                >Next</button>
+                >
+                  Sau
+                </button>
               </div>
             </div>
           </div>

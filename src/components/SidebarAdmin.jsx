@@ -35,13 +35,13 @@ const menuItems = [
     label: 'Yêu cầu Rút Tiền',
     icon: <FaMoneyCheckAlt />,
     subMenu: [
-      { label: 'All', to: '/admin/payouts' },
-      { label: 'Pending', to: '/admin/payouts?status=pending' },
-      { label: 'Completed', to: '/admin/payouts?status=completed' },
-      { label: 'Rejected', to: '/admin/payouts?status=rejected' }
+      { label: 'Tất cả', to: '/admin/payouts' },
+      { label: 'Đang chờ', to: '/admin/payouts?status=pending' },
+      { label: 'Hoàn thành', to: '/admin/payouts?status=completed' },
+      { label: 'Từ chối', to: '/admin/payouts?status=rejected' }
     ]
   },
-  { label: 'Logout', icon: <FaSignOutAlt />, to: '/logout' }
+  { label: 'Đăng xuất', icon: <FaSignOutAlt />, to: '/logout' }
 ]
 
 export default function SidebarAdmin() {

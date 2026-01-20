@@ -1,38 +1,35 @@
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination, EffectFade } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/effect-fade";
-import { useState } from "react";
-import BMIWidget from "./student/BMIWidget";
+import { Swiper, SwiperSlide } from 'swiper/react'
+import { Autoplay, Pagination, EffectFade } from 'swiper/modules'
+import 'swiper/css'
+import 'swiper/css/pagination'
+import 'swiper/css/effect-fade'
+import { useState } from 'react'
+import BMIWidget from './student/BMIWidget'
 
 const slides = [
   {
-    title: "Shape Your Body,\nShape Your Destiny.",
-    desc:
-      "Transform your health and fitness with expert coaching, structured programs, and a schedule that fits your life.",
-    primaryCta: "Explore Our Programs",
-    secondaryCta: "View Pricing",
+    title: 'Achive Your FITNESS GOALS With FitMarker.',
+    desc: '"Join The Fitmaker Community And Transform Your Fitness Journey. Our Expert Coaches And Personalized Programs Are Designed To Help You Achieve Your Goals And Exceed Your Expectations. Ready To Make A Change?"',
+    primaryCta: 'Start Your Journey',
+    secondaryCta: 'Explore Programs',
     image:
-      "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1400&auto=format&fit=crop",
-    badge: "4.8★ Rated Coaches",
-    tag: "Trusted by 500+ members",
+      'https://i.pinimg.com/736x/31/e9/d2/31e9d2e34c1aeecc003ebce5e9a3432c.jpg',
+    badge: 'Huấn luyện viên được đánh giá 4.8★',
+    tag: '96% Client Satisfaction'
   },
   {
-    title: "Train Smarter,\nNot Just Harder.",
-    desc:
-      "Personalized plans, weekly schedules, and nutrition notes for consistent progress—built together with your PT.",
-    primaryCta: "Find Your Coach",
-    secondaryCta: "Talk to a PT",
-    image:
-      "/poster2.jpg",
-    badge: "Nutrition + Workout",
-    tag: "Science-based coaching",
-  },
-];
+    title: 'Train Smarter,\nNot Just Harder.',
+    desc: 'Personalized plans, weekly schedules, and nutrition notes for consistent progress—built together with your PT.',
+    primaryCta: 'Find Your Coach',
+    secondaryCta: 'Talk to a PT',
+    image: '/poster3.jpg',
+    badge: 'Nutrition + Workout',
+    tag: 'Science-based coaching'
+  }
+]
 
 export default function HeroCarousel() {
-  const [showBMI, setShowBMI] = useState(false);
+  const [showBMI, setShowBMI] = useState(false)
 
   return (
     <>
@@ -99,10 +96,10 @@ export default function HeroCarousel() {
                   {/* quick tips bar */}
                   <div className="mt-8 hidden md:flex items-center gap-6 text-sm font-medium text-gray-700">
                     {[
-                      "Get Adequate Sleep",
-                      "Include Rest Days",
-                      "Focus on Form",
-                      "Stay Consistent",
+                      'Get Adequate Sleep',
+                      'Include Rest Days',
+                      'Focus on Form',
+                      'Stay Consistent'
                     ].map((tip) => (
                       <div key={tip} className="flex items-center gap-2">
                         <span className="inline-block w-1.5 h-1.5 rounded-full bg-orange-500" />
@@ -150,7 +147,9 @@ export default function HeroCarousel() {
                         PT
                       </div>
                       <div>
-                        <p className="text-xs text-gray-500">Today&apos;s focus</p>
+                        <p className="text-xs text-gray-500">
+                          Today&apos;s focus
+                        </p>
                         <p className="text-sm font-semibold text-gray-900">
                           Strength & form
                         </p>
@@ -186,5 +185,5 @@ export default function HeroCarousel() {
         </div>
       )}
     </>
-  );
+  )
 }

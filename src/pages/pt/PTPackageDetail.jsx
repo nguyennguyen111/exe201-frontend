@@ -1,33 +1,35 @@
-import { useEffect, useState } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
-import { FaFilePdf, FaVideo, FaImage, FaFileAlt } from "react-icons/fa";
-import Swal from "sweetalert2";
-import "sweetalert2/dist/sweetalert2.min.css";
+import { useEffect, useState } from 'react'
+import { useParams, Link, useNavigate } from 'react-router-dom'
+import { toast } from 'react-toastify'
+import { FaFilePdf, FaVideo, FaImage, FaFileAlt } from 'react-icons/fa'
+import Swal from 'sweetalert2'
+import 'sweetalert2/dist/sweetalert2.min.css'
 
-import PTMainLayout from "~/layouts/pt/PTMainLayout";
+import PTMainLayout from '~/layouts/pt/PTMainLayout'
 import {
   getPackageById,
   updatePackage,
   softDeletePackage,
-  hardDeletePackage,
-} from "~/services/packageService";
-import { PackageTagLabels } from "~/domain/enum";
+  hardDeletePackage
+} from '~/services/packageService'
+import { PackageTagLabels } from '~/domain/enum'
 
 // ===== UI helpers =====
-function Badge({ tone = "neutral", children, className = "" }) {
+function Badge({ tone = 'neutral', children, className = '' }) {
   const map = {
-    success: "bg-green-500/15 text-green-300 ring-1 ring-green-400/20",
-    warning: "bg-yellow-500/15 text-yellow-300 ring-1 ring-yellow-400/20",
-    info: "bg-blue-500/15 text-blue-300 ring-1 ring-blue-400/20",
-    neutral: "bg-white/5 text-gray-300 ring-1 ring-white/10",
-    danger: "bg-red-500/15 text-red-300 ring-1 ring-red-400/20",
-  };
+    success: 'bg-green-500/15 text-green-300 ring-1 ring-green-400/20',
+    warning: 'bg-yellow-500/15 text-yellow-300 ring-1 ring-yellow-400/20',
+    info: 'bg-blue-500/15 text-blue-300 ring-1 ring-blue-400/20',
+    neutral: 'bg-white/5 text-gray-300 ring-1 ring-white/10',
+    danger: 'bg-red-500/15 text-red-300 ring-1 ring-red-400/20'
+  }
   return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs ${map[tone]} ${className}`}>
+    <span
+      className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs ${map[tone]} ${className}`}
+    >
       {children}
     </span>
-  );
+  )
 }
 
 function Chip({ children }) {
@@ -35,7 +37,7 @@ function Chip({ children }) {
     <span className="inline-flex items-center rounded-full bg-white/5 px-2 py-0.5 text-xs text-gray-300 ring-1 ring-white/10">
       {children}
     </span>
-  );
+  )
 }
 
 function Section({ title, right, children }) {
@@ -47,130 +49,132 @@ function Section({ title, right, children }) {
       </div>
       <div className="p-4">{children}</div>
     </section>
-  );
+  )
 }
 
-function Skeleton({ className = "" }) {
-  return <div className={`animate-pulse rounded-lg bg-white/10 ${className}`} />;
+function Skeleton({ className = '' }) {
+  return <div className={`animate-pulse rounded-lg bg-white/10 ${className}`} />
 }
 
 // helper format weekday 0..6 -> Sun..Sat
-const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 function formatRecurrenceHuman(rec) {
-  const arr = rec?.daysOfWeek;
-  if (!Array.isArray(arr) || arr.length === 0) return "—";
+  const arr = rec?.daysOfWeek
+  if (!Array.isArray(arr) || arr.length === 0) return '—'
   return arr
-    .map((group) => (Array.isArray(group) ? group.map((d) => WD[d] ?? d).join(",") : ""))
+    .map((group) =>
+      Array.isArray(group) ? group.map((d) => WD[d] ?? d).join(',') : ''
+    )
     .filter(Boolean)
-    .join(" • ");
+    .join(' • ')
 }
 
 export default function PTPackageDetail() {
-  const params = useParams();
-  const idParam = params.id || params.packageId;
-  const navigate = useNavigate();
+  const params = useParams()
+  const idParam = params.id || params.packageId
+  const navigate = useNavigate()
 
-  const [pkg, setPkg] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [errorMsg, setErrorMsg] = useState("");
-  const [saving, setSaving] = useState(false);
+  const [pkg, setPkg] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [errorMsg, setErrorMsg] = useState('')
+  const [saving, setSaving] = useState(false)
 
   useEffect(() => {
-    let mounted = true;
-    (async () => {
-      setLoading(true);
-      setErrorMsg("");
+    let mounted = true
+    ;(async () => {
+      setLoading(true)
+      setErrorMsg('')
       try {
-        const res = await getPackageById(idParam);
-        if (!mounted) return;
-        setPkg(res?.data || null);
+        const res = await getPackageById(idParam)
+        if (!mounted) return
+        setPkg(res?.data || null)
       } catch (e) {
-        if (!mounted) return;
-        const msg = e?.message?.includes("403")
-          ? "Bạn không có quyền xem gói này."
-          : "Không tải được dữ liệu gói.";
+        if (!mounted) return
+        const msg = e?.message?.includes('403')
+          ? 'Bạn không có quyền xem gói này.'
+          : 'Không tải được dữ liệu gói.'
         // setErrorMsg(msg);
-        toast.error(msg);
+        toast.error(msg)
       } finally {
-        if (mounted) setLoading(false);
+        if (mounted) setLoading(false)
       }
-    })();
+    })()
     return () => {
-      mounted = false;
-    };
-  }, [idParam]);
+      mounted = false
+    }
+  }, [idParam])
 
   // Confirm helper (dark theme-friendly)
   const fireConfirm = (opts) =>
     Swal.fire({
-      background: "#0b0f17",
-      color: "#e5e7eb",
+      background: '#0b0f17',
+      color: '#e5e7eb',
       showCancelButton: true,
       reverseButtons: true,
       focusCancel: true,
-      confirmButtonColor: "#f97316", // orange
-      cancelButtonColor: "#4b5563",
-      ...opts,
-    });
+      confirmButtonColor: '#f97316', // orange
+      cancelButtonColor: '#4b5563',
+      ...opts
+    })
 
   async function onToggleActive() {
-    if (!pkg || saving) return;
+    if (!pkg || saving) return
 
     // If currently Active -> confirm before hiding (soft delete)
     if (pkg.isActive) {
       const res = await fireConfirm({
-        title: "Set Hidden?",
-        text: "Học viên sẽ không thể mua gói này nữa.",
-        icon: "question",
-        confirmButtonText: "Set Hidden",
-        cancelButtonText: "Cancel",
-      });
-      if (!res.isConfirmed) return;
+        title: 'Set Hidden?',
+        text: 'Học viên sẽ không thể mua gói này nữa.',
+        icon: 'question',
+        confirmButtonText: 'Set Hidden',
+        cancelButtonText: 'Cancel'
+      })
+      if (!res.isConfirmed) return
     }
 
-    setSaving(true);
-    const prev = pkg.isActive;
-    setPkg((cur) => ({ ...cur, isActive: !prev })); // Optimistic
+    setSaving(true)
+    const prev = pkg.isActive
+    setPkg((cur) => ({ ...cur, isActive: !prev })) // Optimistic
 
     try {
       if (prev) {
-        await softDeletePackage(pkg._id); // Active -> Hidden
-        toast.success("Gói đã được ẩn thành công.");
+        await softDeletePackage(pkg._id) // Active -> Hidden
+        toast.success('Gói đã được ẩn thành công.')
       } else {
-        await updatePackage(pkg._id, { isActive: true }); // Hidden -> Active
-        toast.success("Gói đã được mở thành công.");
+        await updatePackage(pkg._id, { isActive: true }) // Hidden -> Active
+        toast.success('Gói đã được mở thành công.')
       }
     } catch (err) {
-      setPkg((cur) => ({ ...cur, isActive: prev })); // rollback
-      const msg = err?.message || "Đổi trạng thái thất bại.";
-      toast.error(msg);
+      setPkg((cur) => ({ ...cur, isActive: prev })) // rollback
+      const msg = err?.message || 'Đổi trạng thái thất bại.'
+      toast.error(msg)
     } finally {
-      setSaving(false);
+      setSaving(false)
     }
   }
 
   async function onHardDelete() {
-    if (!pkg || saving) return;
+    if (!pkg || saving) return
 
     const res = await fireConfirm({
-      title: "Delete permanently?",
-      text: "Hành động này không thể hoàn tác.",
-      icon: "warning",
-      confirmButtonText: "Delete",
-      cancelButtonText: "Cancel",
-      confirmButtonColor: "#ef4444", // red
-    });
-    if (!res.isConfirmed) return;
+      title: 'Delete permanently?',
+      text: 'Hành động này không thể hoàn tác.',
+      icon: 'warning',
+      confirmButtonText: 'Delete',
+      cancelButtonText: 'Cancel',
+      confirmButtonColor: '#ef4444' // red
+    })
+    if (!res.isConfirmed) return
 
-    setSaving(true);
+    setSaving(true)
     try {
-      await hardDeletePackage(pkg._id);
-      toast.success("Đã xóa gói vĩnh viễn.");
-      navigate("/pt/packages");
+      await hardDeletePackage(pkg._id)
+      toast.success('Đã xóa gói vĩnh viễn.')
+      navigate('/pt/packages')
     } catch (err) {
       //   toast.error(err?.message || "Xóa gói thất bại.");
     } finally {
-      setSaving(false);
+      setSaving(false)
     }
   }
 
@@ -191,14 +195,16 @@ export default function PTPackageDetail() {
           <Skeleton className="h-44" />
         </div>
       </PTMainLayout>
-    );
+    )
   }
 
   if (errorMsg || !pkg) {
     return (
       <PTMainLayout>
         <Section title="Package">
-          <div className="mb-4 text-sm text-red-300">{errorMsg || "Không tìm thấy gói."}</div>
+          <div className="mb-4 text-sm text-red-300">
+            {errorMsg || 'Không tìm thấy gói.'}
+          </div>
           <button
             onClick={() => navigate(-1)}
             className="rounded-lg border border-white/10 px-3 py-1 text-xs text-gray-300 hover:bg-white/10"
@@ -207,20 +213,20 @@ export default function PTPackageDetail() {
           </button>
         </Section>
       </PTMainLayout>
-    );
+    )
   }
 
   // ===== Derived display =====
-  const pricePerSession = (pkg.price || 0).toLocaleString() + "₫ / session";
-  const sessionsInfo = `${pkg.totalSessions} × ${pkg.sessionDurationMin}’`;
-  const durationInfo = `${pkg.durationDays} days`;
-  const humanRecurrence = formatRecurrenceHuman(pkg.recurrence);
+  const pricePerSession = (pkg.price || 0).toLocaleString() + '₫ / session'
+  const sessionsInfo = `${pkg.totalSessions} × ${pkg.sessionDurationMin}’`
+  const durationInfo = `${pkg.durationDays} days`
+  const humanRecurrence = formatRecurrenceHuman(pkg.recurrence)
 
-  const visibilityTone = pkg.visibility === "public" ? "info" : "neutral";
-  const activeTone = pkg.isActive ? "success" : "neutral";
+  const visibilityTone = pkg.visibility === 'public' ? 'info' : 'neutral'
+  const activeTone = pkg.isActive ? 'success' : 'neutral'
 
-  const tags = Array.isArray(pkg.tags) ? pkg.tags : [];
-  const tagItems = tags.map((k) => PackageTagLabels[k] || k);
+  const tags = Array.isArray(pkg.tags) ? pkg.tags : []
+  const tagItems = tags.map((k) => PackageTagLabels[k] || k)
 
   return (
     <PTMainLayout>
@@ -229,14 +235,18 @@ export default function PTPackageDetail() {
         <div>
           <div className="mb-1 text-xs text-gray-400">
             <Link to="/pt/packages" className="hover:underline">
-              Packages
+              Gói tập
             </Link>
             <span className="mx-2 opacity-60">/</span>
-            <span className="text-gray-300">Detail</span>
+            <span className="text-gray-300">Chi tiết</span>
           </div>
-          <h1 className="truncate text-2xl font-semibold text-white">{pkg.name}</h1>
+          <h1 className="truncate text-2xl font-semibold text-white">
+            {pkg.name}
+          </h1>
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            <Badge tone={activeTone}>{pkg.isActive ? "Active" : "Hidden"}</Badge>
+            <Badge tone={activeTone}>
+              {pkg.isActive ? 'Active' : 'Hidden'}
+            </Badge>
             <Badge tone={visibilityTone}>{pkg.visibility}</Badge>
             {tagItems.length > 0 && (
               <div className="ml-1 hidden gap-1 sm:flex">
@@ -253,19 +263,20 @@ export default function PTPackageDetail() {
             to={`/pt/packages/${pkg._id}/edit`}
             className="rounded-xl border border-white/10 bg-yellow-500/20 px-3 py-2 text-xs text-gray-300 hover:bg-yellow-100/25"
           >
-            Edit
+            Chỉnh sửa
           </Link>
 
           <button
             onClick={onToggleActive}
             disabled={saving}
-            className={`rounded-xl px-3 py-2 text-xs font-medium transition ${pkg.isActive
-                ? "bg-green-500/20 text-green-200 hover:bg-green-500/25"
-                : "bg-white/5 text-gray-300 hover:bg-white/10"
-              } border border-white/10`}
-            title={pkg.isActive ? "Ẩn gói" : "Kích hoạt gói"}
+            className={`rounded-xl px-3 py-2 text-xs font-medium transition ${
+              pkg.isActive
+                ? 'bg-green-500/20 text-green-200 hover:bg-green-500/25'
+                : 'bg-white/5 text-gray-300 hover:bg-white/10'
+            } border border-white/10`}
+            title={pkg.isActive ? 'Ẩn gói' : 'Kích hoạt gói'}
           >
-            {saving ? "Saving…" : pkg.isActive ? "Set Hidden" : "Set Active"}
+            {saving ? 'Lưu' : pkg.isActive ? 'Ẩn' : 'Kích hoạt gói'}
           </button>
 
           {/* Hard delete with SweetAlert2 confirm */}
@@ -275,14 +286,14 @@ export default function PTPackageDetail() {
             className="rounded-xl border border-red-500/40 bg-red-500/20 px-3 py-2 text-xs text-red-300 hover:bg-red-500/25"
             title="Xóa vĩnh viễn gói (không thể hoàn tác)"
           >
-            {saving ? "Deleting…" : "Delete permanently"}
+            {saving ? 'Xoá' : 'Xoá vĩnh viễn'}
           </button>
 
           <Link
             to="/pt/packages"
             className="rounded-xl border border-white/10 px-3 py-2 text-xs text-gray-300 hover:bg-white/10"
           >
-            Back
+            Trở về
           </Link>
         </div>
       </div>
@@ -290,33 +301,41 @@ export default function PTPackageDetail() {
       {/* Stat cards */}
       <div className="mb-5 grid gap-4 sm:grid-cols-3">
         <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-white/[0.03] p-4">
-          <div className="text-xs text-gray-400">Price</div>
-          <div className="mt-1 text-lg font-semibold text-white">{pricePerSession}</div>
-          <div className="mt-1 text-xs text-gray-500">Price per session</div>
+          <div className="text-xs text-gray-400">Giá</div>
+          <div className="mt-1 text-lg font-semibold text-white">
+            {pricePerSession}
+          </div>
+          <div className="mt-1 text-xs text-gray-500">Giá mỗi buổi</div>
         </div>
         <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-white/[0.03] p-4">
-          <div className="text-xs text-gray-400">Sessions</div>
-          <div className="mt-1 text-lg font-semibold text-white">{sessionsInfo}</div>
-          <div className="mt-1 text-xs text-gray-500">Total sessions × duration</div>
+          <div className="text-xs text-gray-400">Buổi</div>
+          <div className="mt-1 text-lg font-semibold text-white">
+            {sessionsInfo}
+          </div>
+          <div className="mt-1 text-xs text-gray-500">
+            Tổng số buổi × Thời lượng
+          </div>
         </div>
         <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-white/[0.03] p-4">
-          <div className="text-xs text-gray-400">Duration</div>
-          <div className="mt-1 text-lg font-semibold text-white">{durationInfo}</div>
-          <div className="mt-1 text-xs text-gray-500">Package validity</div>
+          <div className="text-xs text-gray-400">Thời lượng</div>
+          <div className="mt-1 text-lg font-semibold text-white">
+            {durationInfo}
+          </div>
+          <div className="mt-1 text-xs text-gray-500">Hạn gói tập</div>
         </div>
       </div>
 
       {/* Description */}
-      <Section title="Description">
+      <Section title="Mô tả">
         <div className="whitespace-pre-wrap text-sm text-gray-300">
-          {pkg.description?.trim() ? pkg.description : "—"}
+          {pkg.description?.trim() ? pkg.description : '—'}
         </div>
       </Section>
 
       {/* Details */}
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
         <Section
-          title="Details"
+          title="Chi tiết"
           right={
             tagItems.length > 0 ? (
               <div className="hidden gap-1 sm:flex">
@@ -329,21 +348,24 @@ export default function PTPackageDetail() {
         >
           <div className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
             <div className="text-sm">
-              <div className="text-gray-400">Visibility</div>
+              <div className="text-gray-400">Hiển thị</div>
               <div className="mt-1">
                 <Badge tone={visibilityTone}>{pkg.visibility}</Badge>
               </div>
             </div>
             <div className="text-sm">
-              <div className="text-gray-400">Status</div>
+              <div className="text-gray-400">Trạng thái</div>
               <div className="mt-1">
-                <Badge tone={activeTone}>{pkg.isActive ? "Active" : "Hidden"}</Badge>
+                <Badge tone={activeTone}>
+                  {pkg.isActive ? 'Kích hoạt' : 'Ẩn'}
+                </Badge>
               </div>
             </div>
 
             <div className="text-sm sm:col-span-2">
-              <div className="text-gray-400">Recurrence</div>
-              {Array.isArray(pkg.recurrence?.daysOfWeek) && pkg.recurrence.daysOfWeek.length > 0 ? (
+              <div className="text-gray-400"></div>
+              {Array.isArray(pkg.recurrence?.daysOfWeek) &&
+              pkg.recurrence.daysOfWeek.length > 0 ? (
                 <div className="mt-2 flex flex-wrap gap-1">
                   {pkg.recurrence.daysOfWeek.map((group, gi) => (
                     <div key={gi} className="flex items-center gap-1">
@@ -359,18 +381,24 @@ export default function PTPackageDetail() {
               ) : (
                 <div className="mt-1 text-gray-300">—</div>
               )}
-              <div className="mt-2 text-xs text-gray-500">{humanRecurrence}</div>
+              <div className="mt-2 text-xs text-gray-500">
+                {humanRecurrence}
+              </div>
             </div>
 
             {pkg.supports ? (
               <div className="text-sm sm:col-span-2">
                 <div className="text-gray-400">Supports</div>
                 <div className="mt-2 flex flex-wrap gap-1">
-                  {["atPtGym", "atClient", "atOtherGym"].map(
+                  {['atPtGym', 'atClient', 'atOtherGym'].map(
                     (k) =>
                       pkg.supports?.[k] && (
                         <Chip key={k}>
-                          {k === "atPtGym" ? "@PT Gym" : k === "atClient" ? "@Client" : "@Other Gym"}
+                          {k === 'atPtGym'
+                            ? '@PT Gym'
+                            : k === 'atClient'
+                              ? '@Client'
+                              : '@Other Gym'}
                         </Chip>
                       )
                   )}
@@ -380,7 +408,7 @@ export default function PTPackageDetail() {
           </div>
         </Section>
 
-        <Section title="Materials">
+        <Section title="Giáo án">
           {Array.isArray(pkg.materials) && pkg.materials.length > 0 ? (
             <div className="divide-y divide-white/5">
               {pkg.materials.map((m, i) => (
@@ -390,11 +418,11 @@ export default function PTPackageDetail() {
                 >
                   <div className="flex flex-col">
                     <div className="flex items-center gap-2">
-                      {m.type === "pdf" ? (
+                      {m.type === 'pdf' ? (
                         <FaFilePdf className="text-red-400" />
-                      ) : m.type === "video" ? (
+                      ) : m.type === 'video' ? (
                         <FaVideo className="text-blue-400" />
-                      ) : m.type === "image" ? (
+                      ) : m.type === 'image' ? (
                         <FaImage className="text-emerald-400" />
                       ) : (
                         <FaFileAlt className="text-gray-400" />
@@ -404,8 +432,10 @@ export default function PTPackageDetail() {
                       </span>
                     </div>
                     <span className="text-xs text-gray-400">
-                      {m.type || "Document"} • Cập nhật:{" "}
-                      {new Date(m.updatedAt || m.createdAt).toLocaleDateString("vi-VN")}
+                      {m.type || 'Document'} • Cập nhật:{' '}
+                      {new Date(m.updatedAt || m.createdAt).toLocaleDateString(
+                        'vi-VN'
+                      )}
                     </span>
                   </div>
 
@@ -427,18 +457,16 @@ export default function PTPackageDetail() {
               ))}
             </div>
           ) : (
-            <div className="text-sm text-gray-400">No materials shared yet.</div>
+            <div className="text-sm text-gray-400">Chưa cập nhật giáo án</div>
           )}
         </Section>
-
-
       </div>
 
       {/* Meta */}
       <div className="mt-6 text-right text-xs text-gray-500">
-        Created: {new Date(pkg.createdAt).toLocaleString()} • Updated:{" "}
+        Created: {new Date(pkg.createdAt).toLocaleString()} • Updated:{' '}
         {new Date(pkg.updatedAt).toLocaleString()}
       </div>
     </PTMainLayout>
-  );
+  )
 }

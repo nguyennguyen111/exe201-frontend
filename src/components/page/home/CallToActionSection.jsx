@@ -1,5 +1,5 @@
 // src/components/home/CallToActionSection.jsx
-import { motion } from "framer-motion";
+import { motion } from 'framer-motion'
 
 export default function CallToActionSection() {
   return (
@@ -11,19 +11,22 @@ export default function CallToActionSection() {
         transition={{ duration: 0.5 }}
       >
         <h2 className="text-3xl md:text-4xl font-bold mb-4">
-          Sẵn sàng thay đổi vóc dáng của bạn?
+          Ready to transform your physique?
         </h2>
         <p className="text-base md:text-lg opacity-90 mb-10 max-w-xl mx-auto">
-          Đặt lịch với huấn luyện viên chỉ trong 1 phút – không ràng buộc, không
-          phí ẩn.
+          Book a session with a coach in just 1 minute – no strings attached, no
+          hidden fees.
         </p>
 
         <motion.button
-          whileHover={{ scale: 1.08, boxShadow: "0 18px 40px rgba(0,0,0,0.25)" }}
+          whileHover={{
+            scale: 1.08,
+            boxShadow: '0 18px 40px rgba(0,0,0,0.25)'
+          }}
           whileTap={{ scale: 0.97 }}
           className="px-10 py-4 text-lg font-semibold bg-white text-orange-600 rounded-xl shadow-md"
         >
-          Khám phá chương trình
+          Explore the program
         </motion.button>
 
         <motion.p
@@ -33,9 +36,9 @@ export default function CallToActionSection() {
           viewport={{ once: true, amount: 0.4 }}
           transition={{ delay: 0.2 }}
         >
-          Miễn phí tư vấn buổi đầu & đánh giá chỉ số cơ thể.
+          Free initial consultation and body composition assessment.
         </motion.p>
       </motion.div>
     </section>
-  );
+  )
 }
