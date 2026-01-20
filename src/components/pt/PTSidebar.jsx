@@ -142,7 +142,7 @@ export default function PTSidebar({
           <SideItem
             to="/pt/schedule"
             icon={FaCalendarAlt}
-            label="Schedule"
+            label="Lịch tập"
             onClick={onClose}
             collapsed={collapsed}
           />
