@@ -68,7 +68,11 @@ export default function RegisterPage() {
       setResendCooldown(60);
       toast.success('Verification email sent. Please check your inbox within 3 minutes.');
     } catch (err) {
-      toast.error(err?.response?.data?.message || 'Registration failed');
+      const msg =
+        err?.response?.data?.error ||
+        err?.response?.data?.message ||
+        'Registration failed';
+      toast.error(msg);
     }
   };
 
@@ -82,7 +86,11 @@ export default function RegisterPage() {
       setResendCooldown(60);
       toast.success('Verification email re-sent');
     } catch (err) {
-      toast.error(err?.response?.data?.message || 'Re-send failed');
+      const msg =
+        err?.response?.data?.error ||
+        err?.response?.data?.message ||
+        'Re-send failed';
+      toast.error(msg);
     }
   };
 
@@ -92,7 +100,11 @@ export default function RegisterPage() {
       await registerStart({ name, phone, password, email, role: 'pt' });
       toast.success('Registered as PT. Please complete your profile in Dashboard and submit for approval.');
     } catch (err) {
-      toast.error(err?.response?.data?.message || 'Registration failed');
+      const msg =
+        err?.response?.data?.error ||
+        err?.response?.data?.message ||
+        'Registration failed';
+      toast.error(msg);
     }
   };
 

@@ -9,6 +9,7 @@ export default function PaymentResult() {
   const [status, setStatus] = useState('checking')
   const orderCode = sp.get('orderCode')
   const payment = sp.get('payment')
+  const statusParam = sp.get('status')
 
   useEffect(() => {
     (async () => {
@@ -21,7 +22,12 @@ export default function PaymentResult() {
           else if (s === 'cancelled') setStatus('cancelled')
           else setStatus('pending')
         } catch {
-          setStatus('error')
+          // fallback to query status if API fails
+          if (String(statusParam || '').toUpperCase() === 'PAID') {
+            setStatus('paid')
+          } else {
+            setStatus('error')
+          }
         }
       } else if (payment === 'cancelled') {
         setStatus('cancelled')
@@ -29,7 +35,15 @@ export default function PaymentResult() {
         setStatus('invalid')
       }
     })()
-  }, [orderCode, payment])
+  }, [orderCode, payment, statusParam])
+
+  useEffect(() => {
+    if (status !== 'paid') return
+    const t = setTimeout(() => {
+      navigate('/my-packages')
+    }, 2000)
+    return () => clearTimeout(t)
+  }, [status, navigate])
 
   return (
     <MainLayout>
@@ -38,6 +52,7 @@ export default function PaymentResult() {
         {status === 'paid' && (
           <>
             <h1 className="text-2xl font-bold text-green-600">Thanh toán thành công!</h1>
+            <p className="text-gray-600">Đang chuyển về gói của tôi…</p>
             <button
               onClick={() => navigate('/my-packages')}
               className="px-4 py-2 bg-orange-500 text-white rounded"
